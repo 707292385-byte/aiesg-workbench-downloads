@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "skills": [
+    {
+      "id": "esg-project-plan",
+      "iconEmoji": "🗓️",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-project-plan",
+      "name": "项目阶段计划编排",
+      "category": "项目管理",
+      "summary": "在工作台对话中编排项目阶段、并行任务和交付节点，核对调整影响，确认后导入项目计划。"
+    },
+    {
+      "id": "esg-task-assistant",
+      "iconEmoji": "☑️",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-task-assistant",
+      "name": "待办任务管理",
+      "category": "任务管理",
+      "summary": "在工作台对话中查询、创建和更新项目或个人待办，按任务归属、约定时间和实际完成情况整理记录。"
+    },
+    {
+      "id": "esg-data-collection",
+      "url": "https://skillhub.cn/skills/@user_89306994/esg-data-collection",
+      "name": "企业ESG数据收集",
+      "category": "商业运营",
+      "summary": "ESG数据收集全流程助手。依据\"ESG数据收集五步法\"，支持数据清单梳理、收集模板设计、流程标准化、执行跟进与数据归档管理。当用户提到ESG数据收集、ESG报告数据整理、指标填报、部门数据汇总、ESG数据库建设、ESG数据质量管控时激活。",
+      "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/60484da4-21ca-4044-b2ff-2b3a1ddcd63f.png"
+    }
+  ]
+}
