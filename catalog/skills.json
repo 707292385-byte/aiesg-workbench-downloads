@@ -57,6 +57,14 @@
       "category": "ESG研究",
       "summary": "输入公司名称或证券代码，整理 ESG 披露、评级、绩效与风险，交付调研报告、来源清单和近三年报告原件。",
       "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/7b19e828e00f44a5b5924dc54ffa5a74.png"
+    },
+    {
+      "id": "double-materiality-assessment",
+      "url": "https://skillhub.cn/skills/@user_be05026d/double-materiality-assessment",
+      "name": "双重重要性分析",
+      "category": "ESG研究",
+      "summary": "从 ESG 议题筛选、影响及财务问卷到计分审核，生成双重重要性矩阵、议题得分 Excel 和审核记录。",
+      "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/7f4b65eae2e34c76b1f6f67bc4a2e3a3.png"
     }
   ]
 }
