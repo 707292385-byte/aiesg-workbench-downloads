@@ -49,6 +49,14 @@
       "category": "ESG研究",
       "summary": "输入客户名称，核验上市与发债身份，依次检索官方披露、公众号及网站资讯；分类去重，整理摘要、详细内容、原文链接和客户页面兼容字段。",
       "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/102733d3746842c6ab4005bce0367f44.png"
+    },
+    {
+      "id": "esg-company-research",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-company-research",
+      "name": "客户 ESG 调研",
+      "category": "ESG研究",
+      "summary": "输入公司名称或证券代码，整理 ESG 披露、评级、绩效与风险，交付调研报告、来源清单和近三年报告原件。",
+      "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/7b19e828e00f44a5b5924dc54ffa5a74.png"
     }
   ]
 }
