@@ -32,6 +32,14 @@
       "category": "ESG研究",
       "summary": "根据企业所属行业和公开披露资料，识别 MSCI ESG 关键议题的管理差距，给出改进建议。",
       "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png"
+    },
+    {
+      "id": "daily-learning",
+      "url": "https://skillhub.cn/skills/@user_be05026d/daily-learning",
+      "name": "每日积累",
+      "category": "知识与学习",
+      "summary": "围绕关注方向，每天整理一个有来源的知识点，配上简明解释与应用示例。",
+      "iconEmoji": "📖"
     }
   ]
 }
