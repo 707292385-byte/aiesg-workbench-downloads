@@ -24,6 +24,14 @@
       "category": "商业运营",
       "summary": "ESG数据收集全流程助手。依据\"ESG数据收集五步法\"，支持数据清单梳理、收集模板设计、流程标准化、执行跟进与数据归档管理。当用户提到ESG数据收集、ESG报告数据整理、指标填报、部门数据汇总、ESG数据库建设、ESG数据质量管控时激活。",
       "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/60484da4-21ca-4044-b2ff-2b3a1ddcd63f.png"
+    },
+    {
+      "id": "msci-esg-rating-skill",
+      "url": "https://skillhub.cn/skills/@user_ba65fdaa/msci-esg-rating-skill",
+      "name": "MSCI ESG 评级诊断",
+      "category": "ESG研究",
+      "summary": "根据企业所属行业和公开披露资料，识别 MSCI ESG 关键议题的管理差距，给出改进建议。",
+      "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png"
     }
   ]
 }
