@@ -41,6 +41,14 @@
       "summary": "围绕关注方向，每天整理一个有来源的知识点，配上简明解释与应用示例。",
       "iconEmoji": "📖",
       "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/e185d0291fb540f4b4f22d844b05dd90.png"
+    },
+    {
+      "id": "esg-company-news",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-company-news",
+      "name": "企业 ESG 资讯检索",
+      "category": "ESG研究",
+      "summary": "输入客户名称，核验上市与发债身份，依次检索官方披露、公众号及网站资讯；分类去重，整理摘要、详细内容、原文链接和客户页面兼容字段。",
+      "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/102733d3746842c6ab4005bce0367f44.png"
     }
   ]
 }
