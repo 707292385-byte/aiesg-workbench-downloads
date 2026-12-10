@@ -283,7 +283,7 @@
   }
 
   function renderSocial() {
-    return '<section class="co-footer-social" aria-label="在这些平台找到 Xiao〇"><h3>FIND ME</h3><div class="co-footer-platforms">'
+    return '<section class="co-footer-social" aria-label="在这些平台找到 Xiao〇"><h3>联系 Xiao〇</h3><div class="co-footer-platforms">'
       + socialProfiles.map(item => '<div class="co-social-link"><button type="button" class="co-social-trigger" aria-expanded="false">' + socialIcon(item.crop) + '<span>' + item.name + '</span></button><div class="co-social-code"><div class="co-qr-window co-qr-window--' + item.crop + '"><img src="' + item.image + '" alt="' + item.name + '二维码" loading="eager" decoding="async"></div><small>扫码关注 · ' + item.name + '</small><a class="co-qr-original" href="' + item.image + '" target="_blank" rel="noopener">查看原图</a></div></div>').join('')
       + '</div></section>';
   }
@@ -321,66 +321,38 @@
       .sort((left, right) => String(right.date || '').localeCompare(String(left.date || ''), 'zh-CN'));
   }
 
-  const cardPhotos = {
-    methods: ['method-msci', 'method-csa', 'method-ecovadis'],
-    news: ['news-standards', 'news-shipping', 'energy'],
-    insights: ['research-markets', 'nature', 'city']
-  };
-  function cardPhoto(group, index = 0) {
-    const choices = cardPhotos[group] || cardPhotos.news;
-    const key = choices[Math.abs(Number(index) || 0) % choices.length];
-    return '<img class="co-card-photo" src="assets/community/card-' + key + '.jpg" alt="" loading="lazy" decoding="async"><i class="co-card-shade" aria-hidden="true"></i>';
-  }
   function cardPublisher(item) {
     if (item.org || item.publisher) return String(item.org || item.publisher);
     const facts = (item.content || []).filter(block => block.type === 'facts').flatMap(block => block.items || []);
     const publisher = facts.find(fact => /^(发布机构|发布单位|发布方)$/.test(fact.label));
     return publisher ? String(publisher.value).replace(/[，,]\s*20\d{2}年.*$/, '') : '发布机构未标注';
   }
-  function cardCopy(category, publisher, date, title, summary) {
-    const meta = [publisher, date].filter(Boolean).join(' · ');
-    return '<small class="co-card-category">' + escapeHtml(category) + '</small>'
-      + '<div class="co-card-meta" title="' + escapeHtml(meta) + '">' + escapeHtml(meta) + '</div>'
-      + '<strong title="' + escapeHtml(title) + '">' + escapeHtml(title) + '</strong>'
-      + '<span>' + escapeHtml(summary || '') + '</span>';
-  }
-  function renderMethod(item, index) {
-    const publisher = { msci: 'MSCI', csa: '标普全球', ecovadis: 'EcoVadis' }[item.id] || '';
-    return '<a class="co-item co-item--photo" href="' + pageHref('standard.html', { id: item.id }) + '">'
-      + cardPhoto('methods', index) + cardCopy(item.type, publisher, '', item.title, item.summary || item.detail) + '</a>';
-  }
-  function renderInsight(item, index = 0) {
-    return '<a class="co-item co-item--ext co-item--photo" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">'
-      + cardPhoto('insights', index) + cardCopy(item.category || '研究报告', cardPublisher(item), item.date, item.title, item.summary) + '</a>';
-  }
-  function renderObservation(item, index = 0) {
-    const inner = cardPhoto('news', index) + cardCopy(item.category || '观察', cardPublisher(item), item.date, item.title, item.summary);
-    if (item.id) return '<a class="co-item co-observation co-item--photo" href="' + pageHref('observation.html', { id: item.id }) + '">' + inner + '</a>';
-    return '<article class="co-item co-observation co-item--photo">' + inner + '</article>';
+  function readingEntry(title, url, source, date, external = false) {
+    const meta = [source, date].filter(Boolean).map(escapeHtml).join(' · ');
+    const text = '<strong>' + escapeHtml(title) + '</strong>' + (meta ? '<span>' + meta + '</span>' : '');
+    if (!url) return '<article class="reading-entry">' + text + '</article>';
+    return '<a class="reading-entry" href="' + escapeHtml(url) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + text + '</a>';
   }
 
-  function sectionHead(number, icon, title, description, action = '') {
-    return '<div class="co-section-head"><b>' + number + '</b><span class="co-section-icon">' + svgIcon(icon) + '</span><h2>' + title + '</h2><p>' + description + '</p>' + action + '</div>';
+  function readingColumn(title, path, entries) {
+    return '<article class="reading-column"><h3>' + title + '</h3><div>' + entries + '</div><a class="reading-more" href="' + pageHref(path) + '" aria-label="查看更多' + title + '">查看更多 <span aria-hidden="true">→</span></a></article>';
+  }
+
+  function sectionHead(title, action = '') {
+    return '<div class="co-section-head"><h2>' + title + '</h2>' + action + '</div>';
   }
 
   function reportEntry() {
     return '<section class="co-section co-report-entry" id="co-reports" aria-labelledby="co-reports-title">'
-      + '<div class="co-band co-band--reports"><div class="co-band-intro"><div class="co-icon">' + svgIcon('search') + '</div><h3 id="co-reports-title">ESG 报告查询</h3><p>收录A股港股40000+份ESG报告</p></div>'
+      + '<div class="co-band co-band--reports"><div class="co-band-intro"><h2 id="co-reports-title">ESG 报告查询</h2></div>'
       + '<div class="co-band-content"><div class="co-band-head"><strong data-report-summary>A股与港股 · 企业报告检索</strong><a class="co-more co-glass-action co-glass-action--compact" href="' + reportPageHref() + '">进入报告库</a></div>'
-      + '<div class="co-report-workspace"><div class="co-report-cloud" aria-hidden="true"><span class="co-report-cloud-main">ESG报告</span><span>可持续发展报告</span><span>社会责任报告</span><span>环境、社会及管治报告</span><span>CSR报告</span><span>气候相关披露</span><span>可持续信息披露</span></div>'
+      + '<div class="co-report-workspace">'
       + '<div class="co-report-controls"><form class="co-report-form" id="co-report-form"><label class="co-report-search"><span>' + svgIcon('search') + '</span><input name="q" type="search" placeholder="搜索企业名称、证券代码或报告名称" aria-label="搜索企业名称、证券代码或报告名称"></label>'
       + '<div class="co-report-filters"><select name="industry" aria-label="报告查询行业"><option value="">全部行业</option></select><select name="year" aria-label="报告查询年度"><option value="">全部年度</option><option value="2025">2025年度</option><option value="2024">2024年度</option><option value="2023">2023年度</option><option value="2022">2022年度</option><option value="2021">2021年度</option></select><button type="submit" class="co-glass-action co-glass-action--strong">查询报告</button></div></form>'
-      + '<p class="co-report-hint">企业与行业筛选 · 在线查看原文 · 报告清单导出</p></div></div></div></div></section>';
+      + '</div></div></div></div></section>';
   }
 
   function renderProjects() {
-    const visual = item => item.key === 'workbench'
-      ? '<div class="co-tool-visual co-tool-visual--workbench" aria-hidden="true"><div class="co-mini-appbar"><i></i><i></i><i></i><strong>HaloWork</strong></div><div class="co-mini-workspace"><aside><b></b><i></i><i></i><i></i></aside><main><span>今日工作</span><div><b></b><b></b><b></b></div><p><i></i><i></i><i></i></p></main></div></div>'
-      : item.key === 'materiality'
-        ? '<div class="co-tool-visual co-tool-visual--materiality" aria-hidden="true"><div class="co-materiality-axis"><span>影响重要性</span><small>财务重要性</small><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'
-        : item.key === 'research'
-          ? '<div class="co-tool-visual co-tool-visual--reports" aria-hidden="true"><div class="co-report-preview">多机构评级 <b>对照</b></div><div class="co-report-preview">近三年报告 <b>PDF</b></div><div class="co-report-preview">上标编号 <b>溯源</b></div></div>'
-        : '<div class="co-tool-visual co-tool-visual--todo" aria-hidden="true"><div class="co-todo-board"><div class="co-todo-head"><strong>今日待办</strong><span>3 / 5</span></div><div class="co-todo-progress"><i></i></div><div class="co-todo-row is-done"><b>✓</b><span>整理今日任务</span><small>已完成</small></div><div class="co-todo-row"><b></b><span>复核项目进度</span><small>高优先级</small></div><div class="co-todo-row"><b></b><span>安排下一步</span><small>今天</small></div></div></div>';
     const cards = [...projectTools].sort((a,b) => ['materiality','workbench','todo','research'].indexOf(a.key) - ['materiality','workbench','todo','research'].indexOf(b.key)).map(item => {
       const tags = item.features.map(feature => '<li>' + escapeHtml(feature) + '</li>').join('');
       const actions = item.help
@@ -400,10 +372,10 @@
             : item.skill
               ? '<div class="co-tool-actions"><a class="co-tool-primary co-glass-action co-glass-action--strong" href="' + escapeHtml(item.skill) + '" target="_blank" rel="noopener noreferrer">安装 Skill</a></div>'
               : '<small class="co-tool-note">' + escapeHtml(item.note || '完善到可体验状态后开放入口') + '</small>';
-      return '<article class="co-tool-card co-tool-card--' + item.key + '">' + visual(item)
-        + '<div class="co-tool-copy"><div class="co-tool-meta"><small>' + escapeHtml(item.label) + '</small><span>' + escapeHtml(item.status) + '</span></div><h3>' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.description) + '</p><ul>' + tags + '</ul>' + actions + '</div></article>';
+      return '<article class="co-tool-card co-tool-card--' + item.key + '">'
+        + '<div class="co-tool-copy"><div class="co-tool-meta"><span>' + escapeHtml(item.status) + '</span></div><h3>' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.description) + '</p><ul>' + tags + '</ul>' + actions + '</div></article>';
     }).join('');
-    return '<div class="co-project-carousel"><div class="co-project-controls"><button type="button" data-project-prev aria-label="上一个工具" aria-controls="co-project-track" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span data-project-position aria-live="polite"></span><button type="button" data-project-next aria-label="下一个工具" aria-controls="co-project-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div><div class="co-projects" id="co-project-track" tabindex="0" role="region" aria-label="项目与工具，可横向滚动">' + '<article class="co-tool-card co-tool-card--reports"><div class="co-tool-visual co-tool-visual--reports" aria-hidden="true"><div class="co-report-preview">企业 · 行业 · 年度 <b>筛选</b></div><div class="co-report-preview">ESG / 可持续发展报告 <b>PDF</b></div><div class="co-report-preview">批量任务 <b>暂停 · 继续</b></div></div><div class="co-tool-copy"><div class="co-tool-meta"><small>报告工具</small><span>便携版</span></div><h3>ESG 报告批量下载</h3><p>筛选企业、行业与年度，将所需报告批量保存到电脑。</p><ul><li>自动匹配电脑版本</li><li>解压即用，无需 Python</li><li>暂停、继续与失败重试</li></ul><div class="co-tool-actions"><button type="button" class="co-tool-primary co-glass-action co-glass-action--strong" data-open-report-download>下载便携版</button><a class="co-glass-action" href="' + pageHref('reports.html') + '">在线查询</a></div></div></article>' + cards + '</div></div>';
+    return '<div class="co-project-carousel"><div class="co-project-controls"><button type="button" data-project-prev aria-label="上一个工具" aria-controls="co-project-track" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span data-project-position aria-live="polite"></span><button type="button" data-project-next aria-label="下一个工具" aria-controls="co-project-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div><div class="co-projects" id="co-project-track" tabindex="0" role="region" aria-label="项目与工具，可横向滚动">' + '<article class="co-tool-card co-tool-card--reports"><div class="co-tool-copy"><div class="co-tool-meta"><span>便携版</span></div><h3>ESG 报告批量下载</h3><p>筛选企业、行业与年度，将所需报告批量保存到电脑。</p><ul><li>自动匹配电脑版本</li><li>解压即用，无需 Python</li><li>暂停、继续与失败重试</li></ul><div class="co-tool-actions"><button type="button" class="co-tool-primary co-glass-action co-glass-action--strong" data-open-report-download>下载便携版</button><a class="co-glass-action" href="' + pageHref('reports.html') + '">在线查询</a></div></div></article>' + cards + '</div></div>';
   }
 
   function initializeProjectCarousel() {
@@ -504,7 +476,7 @@
     const recentInsights = insights.slice(0, 3);
     root.innerHTML = '<div class="co-home">'
       + `<header class="halo-bar"><div class="halo-nav">
-          <a class="halo-brand" href="#community-page"><i aria-hidden="true"></i>Halo ESG 社区</a>
+          <a class="halo-brand" href="#community-page" aria-label="Halo ESG 社区">Hal<img class="halo-o" src="assets/halo-ring.svg" alt=""> ESG 社区</a>
           <nav aria-label="社区导航">
             <a href="#co-knowledge">方法与资讯</a>
             <a href="${pageHref('profile.html')}">关于 Xiao〇</a>
@@ -513,31 +485,27 @@
         </div></header>
         <section class="halo-hero" aria-labelledby="halo-community-title">
           <div class="halo-lead">
-            <h1 id="halo-community-title">Halo ESG 社区</h1>
+            <h1 id="halo-community-title" aria-label="Halo ESG 社区">Hal<img class="halo-o" src="assets/halo-ring.svg" alt=""> ESG 社区</h1>
             <p>查阅企业报告，研究披露与评级方法，<br>交流 AI 在 ESG 工作中的实际用法。</p>
             <div class="halo-actions"><a href="#co-reports">查询 ESG 报告</a><button type="button" data-open-community-join aria-haspopup="dialog" aria-controls="co-join-dialog">加入交流群</button><button type="button" data-open-account hidden>登录 / 注册</button></div>
           </div>
           <nav class="halo-jumps" aria-label="探索社区"><a href="#co-knowledge">学习知识</a><a href="#co-ai">AI 入门与实践</a><a href="#co-projects">项目与工具</a></nav>
         </section>`
       + reportEntry()
-      + '<section class="co-section" id="co-knowledge">' + sectionHead('01', 'methods', '学习知识', '方法拆解、资讯动态与研究洞察')
-      + '<article class="co-band"><div class="co-band-intro"><div class="co-line-art" aria-hidden="true"><svg viewBox="0 0 144 116" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 26q24-10 48 2v57q-24-12-48-2zM68 28q24-12 48-2v57q-24-10-48 0zM30 40l25 2m-25 10 25 2m26-12 24-2m-24 14 24-2"/><path d="M128 30v35m-8-23h16M14 98h116"/><circle cx="130" cy="84" r="7"/></svg></div><h3>方法与知识</h3><p>把评级方法与披露规则拆成可逐页阅读的知识体系。</p></div><div class="co-band-content"><div class="co-band-head"><a class="co-more co-glass-action co-glass-action--compact" href="' + pageHref('index.html') + '">查看更多</a></div><div class="co-items">'
-      + standards.slice(0, 3).map(renderMethod).join('')
-      + '</div></div></article>'
-      + '<article class="co-band co-band--news"><div class="co-band-intro"><div class="co-line-art" aria-hidden="true"><svg viewBox="0 0 144 116" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="23" width="86" height="68" rx="5"/><path d="M32 36h34m-34 10h22m-22 14h60m-60 11h60m-60 10h40M112 48h18v43H35"/><circle cx="84" cy="43" r="9"/><path d="M119 17v10m-5-5h10M12 103h125"/></svg></div><h3>资讯动态</h3><p>每天更新ESG领域最新进展</p></div><div class="co-band-content"><div class="co-band-head"><a class="co-more co-glass-action co-glass-action--compact" href="' + pageHref('observations.html') + '">查看更多</a></div><div class="co-items co-items--news">'
-      + (recentObservations.length ? recentObservations.map(renderObservation).join('') : emptyState('暂未发布观察。'))
-      + '</div></div></article>'
-      + '<article class="co-band co-band--insights"><div class="co-band-intro"><div class="co-line-art" aria-hidden="true"><svg viewBox="0 0 144 116" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 20h64v77H23zM34 34h28m-28 11h38M34 83V67m12 16V58m12 25V64"/><circle cx="94" cy="64" r="23"/><path d="m111 81 21 21M83 65l8-8 9 5 10-13M13 105h75"/></svg></div><h3>研究洞察</h3><p>收录研究机构持续发布的 ESG 研究报告，直达官方页面。</p></div><div class="co-band-content"><div class="co-band-head"><a class="co-more co-glass-action co-glass-action--compact" href="' + pageHref('insights.html') + '">查看更多</a></div><div class="co-items">'
-      + (recentInsights.length ? recentInsights.map(renderInsight).join('') : emptyState('暂未收录研究报告。'))
-      + '</div></div></article></section>'
-      + '<section class="co-section co-ai-section" id="co-ai">' + sectionHead('02', 'ai', 'AI入门与实践', '认识工具、理解概念，分享工作中的AI实操方法', '<a class="co-ai-all co-glass-action co-glass-action--compact" href="' + pageHref('ai.html') + '">查看更多</a>')
-      + '<div class="co-ai-portals">' + [
-        {id:'tools', no:'01', label:'DISCOVER', title:'工具介绍', description:'找到适合自己的AI工具，让每一次尝试都有方向。', tag:'Codex · WorkBuddy · IMA', action:'认识工具'},
-        {id:'basics', no:'02', label:'UNDERSTAND', title:'基础知识', description:'把陌生概念变成熟悉的常识，轻松迈出第一步。', tag:'提示词 · 上下文 · 工具连接', action:'开始学习'},
-        {id:'practice', no:'03', label:'PUT INTO PRACTICE', title:'实操经验', description:'从一次真实调研出发：飞书建日程、出问卷、收答卷、出看板，一句话拿到一份逐条溯源的 ESG 调研报告。', tag:'ESG调研 · 飞书问卷 · IMA知识库', action:'探索实践'}
-      ].map(item => '<a class="co-ai-portal ai-entry ai-entry--' + item.id + '" href="' + pageHref('ai.html', {category:item.id}) + '"><div class="ai-entry-top"><span>' + item.no + ' / ' + item.label + '</span><span class="ai-entry-dot" aria-hidden="true"></span></div><div class="ai-entry-art" aria-hidden="true"><img src="assets/ai/' + item.id + '.svg" alt="" width="420" height="190"></div><div class="ai-entry-copy"><h3>' + item.title + '</h3><p>' + item.description + '</p><small>' + item.tag + '</small></div><div class="ai-entry-foot"><span>' + item.action + '</span><span class="ai-entry-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></a>').join('')
+      + '<section class="co-section" id="co-knowledge">' + sectionHead('方法与资讯')
+      + '<div class="reading-grid">'
+      + readingColumn('方法与知识', 'index.html', standards.slice(0, 3).map(item => readingEntry(item.title, pageHref('standard.html', { id: item.id }), item.type)).join(''))
+      + readingColumn('资讯动态', 'observations.html', recentObservations.map(item => readingEntry(item.title, item.id ? pageHref('observation.html', { id: item.id }) : '', cardPublisher(item), item.date)).join('') || emptyState('暂无资讯'))
+      + readingColumn('研究洞察', 'insights.html', recentInsights.map(item => readingEntry(item.title, item.url, cardPublisher(item), item.date, true)).join('') || emptyState('暂无研究报告'))
       + '</div></section>'
-      + '<section class="co-section" id="co-projects">' + sectionHead('03', 'ai', '项目与工具', '从真实工作问题出发，逐步做成可直接使用的工具') + renderProjects() + '</section>'
+      + '<section class="co-section" id="co-ai">' + sectionHead('AI 入门与实践')
+      + '<div class="learning-grid">' + [
+        {id:'tools', title:'工具介绍', description:'了解 Codex、WorkBuddy 和 IMA 在日常工作中的用法。'},
+        {id:'basics', title:'基础知识', description:'从提示词、上下文和工具连接开始。'},
+        {id:'practice', title:'实操经验', description:'跟着 ESG 调研案例，制作问卷、整理答卷、撰写报告。'}
+      ].map(item => '<a class="learning-link" href="' + pageHref('ai.html', {category:item.id}) + '"><h3>' + item.title + '</h3><p>' + item.description + '</p><span aria-hidden="true">↗</span></a>').join('')
+      + '</div><a class="learning-all" href="' + pageHref('ai.html') + '">查看全部文章 →</a></section>'
+      + '<section class="co-section" id="co-projects">' + sectionHead('项目与工具') + renderProjects() + '</section>'
 
       + '<dialog id="co-join-dialog" class="co-join-dialog" aria-labelledby="co-join-title" aria-describedby="co-join-tip"><div class="co-join-head"><div><small>Xiao〇 ESG社区</small><h3 id="co-join-title">加入交流群</h3></div><button type="button" data-close-community-join aria-label="关闭入群窗口" autofocus>×</button></div><p id="co-join-tip">一起交流 ESG、AI 与工作中的实践。<br>群二维码 7 天内有效，过期请添加微信申请入群。</p><div class="co-join-codes"><section><h4>扫码加入交流群</h4><div class="co-join-qr"><img src="assets/community/qr-wechat-group-20261112.png" alt="Xiao〇交流群二维码"></div><p>使用微信扫一扫</p></section><section><h4>添加 Xiao〇 微信</h4><div class="co-join-qr co-qr-window co-qr-window--wechat"><img src="assets/community/qr-wechat-source.jpg" alt="Xiao〇个人微信二维码"></div><p>添加时请备注“ESG交流群”</p></section></div></dialog>'
       + '<dialog class="co-support-dialog" id="co-support-dialog"><h3>打赏支持Xiao〇社区</h3><p>如果这个社区对您有价值，不妨打赏支持一下我吧，<br>我将专注于持续优化产品体验。</p><div class="co-support-qr"><img src="assets/community/qr-support-wechat.jpg" alt="微信收款码"></div><button type="button" data-close-support>关闭</button></dialog>'

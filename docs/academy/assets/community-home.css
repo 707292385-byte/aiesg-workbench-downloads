@@ -1,49 +1,96 @@
-body.halo-community{background:#fff;color:#172724}
-body.halo-community::before,body.halo-community::after{content:none}
-.halo-community #community-page{max-width:none;padding:0}
-.halo-community .co-home{display:flex;flex-direction:column;align-items:center;gap:0;padding:0;min-width:0}
-.halo-community .co-section,.halo-community .co-site-footer{width:min(1160px,calc(100% - 80px));margin:0 auto 78px;scroll-margin-top:82px}
-.halo-bar{position:sticky;z-index:6;top:0;width:100%;background:#fffffff2;border-bottom:1px solid #e4e9e7;backdrop-filter:blur(14px)}
-.halo-nav{width:min(1160px,calc(100% - 80px));min-height:62px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.halo-nav a,.halo-jumps a,.halo-actions a{text-decoration:none}
-.halo-nav nav,.halo-actions,.halo-jumps{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
-.halo-nav nav{gap:26px}
-#community-page .halo-brand{display:inline-flex;align-items:center;gap:9px;color:#122924;font-size:20px;font-weight:700;letter-spacing:-.03em}
-.halo-brand i{width:25px;height:25px;border-radius:50%;background:conic-gradient(from 20deg,#25cdbc,#30d1d7,#657dee,#2ed6c4,#25cdbc);mask:radial-gradient(circle,transparent 47%,#000 50%)}
-.halo-nav nav a,.halo-jumps a{color:#344944;font-size:14px;font-weight:550}
-.halo-nav .halo-to-work{border:1px solid #c8d4d0;border-radius:24px;padding:7px 16px}
-.halo-nav a:hover,.halo-jumps a:hover{text-decoration:underline;text-underline-offset:4px}
-.halo-hero{position:relative;width:100%;overflow:hidden;isolation:isolate;text-align:center;margin-bottom:60px;background:#f4faf7}
-.halo-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#f8fbfa 0%,#f4f9f6e6 33%,#e6f3ef78 68%,#fffffff5 100%),url("community/ocean-coast-20261026.jpg") center 45%/cover}
-.halo-lead{padding:clamp(68px,8vw,112px) 18px 48px}
-.halo-lead h1{margin:0;color:#102823;letter-spacing:-.04em;font-size:clamp(42px,6.6vw,88px);line-height:1.12;font-weight:700}
-.halo-lead p{margin:19px auto 26px;color:#304d46;font-size:clamp(16px,1.6vw,20px);line-height:1.6}
-.halo-actions{gap:10px}
-#community-page .halo-actions a,#community-page .halo-actions button{border:1px solid #bbccc6;background:#fff;border-radius:24px;color:#163d32;padding:10px 20px;cursor:pointer;font-size:14px;font-weight:650;line-height:1.5}
-#community-page .halo-actions a{background:#193f35;border-color:#193f35;color:white}
-.halo-actions [hidden]{display:none}
-.halo-jumps{gap:24px;padding:0 10px 20px}
-.halo-community .co-section .co-section-head{display:grid;grid-template-columns:1fr;justify-items:center;gap:8px;margin:0 auto 28px;text-align:center}
-.halo-community .co-section-head>b,.halo-community .co-section-head>.co-section-icon{display:none}
-.halo-community .co-section .co-section-head h2{color:#111;font-size:clamp(26px,3.3vw,40px);text-align:center}
-.halo-community .co-section .co-section-head p{display:block;margin:0;text-align:center;color:#55615d;font-size:14px}
-.halo-community .co-section .co-section-head>a{margin:3px auto 0}
-.halo-community .co-report-entry{padding:clamp(18px,2.8vw,32px);background:#eef0f2;border:0;box-shadow:none;backdrop-filter:none}
-.halo-community #co-knowledge .co-band{border:1px solid #e3e9e6;background:#fff;box-shadow:none}
-.halo-community .co-site-footer.co-footer-compact{margin:0;width:100%;padding:38px max(5vw,calc((100% - 1160px)/2));border:0;border-radius:0;background:#101714;color:#edf2ef}
-.halo-community .co-site-footer.co-footer-compact>.co-footer-top,.halo-community .co-site-footer.co-footer-compact>.co-footer-copy{background:none;border:0;box-shadow:none}
-.halo-community .co-footer-top .co-footer-bio h3,.halo-community .co-footer-copy strong,.halo-community .co-footer-platforms .co-social-trigger,.halo-community .co-footer-top .co-footer-social h3{color:#f3f7f5}
-.halo-community .co-footer-top .co-footer-bio p,.halo-community .co-footer-copy p{color:#bfcfc7}
-.halo-community :focus-visible{outline:3px solid #138e82;outline-offset:3px}
+/* Public community home. The workbench ring is shared by the masthead and hero. */
+body.halo-community {
+  --ink: #000;
+  --muted: rgba(0,0,0,.5);
+  --field: #eef0f2;
+  --card: #f5f5f5;
+  --line: #dedede;
+  --page: min(1160px,calc(100% - 80px));
+  margin:0; background:#fff; color:var(--ink);
+  font:16px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+body.halo-community::before,body.halo-community::after {content:none}
+.halo-community #community-page {max-width:none;padding:0;color:var(--ink)}
+.halo-community .co-home {display:flex;flex-direction:column;align-items:center;gap:0;padding:0}
+.halo-community .co-section {width:var(--page);margin:0 auto clamp(64px,8vw,108px);scroll-margin-top:85px}
+.halo-community :focus-visible {outline:2px solid currentColor;outline-offset:4px}
+.halo-community a {color:inherit}
+.halo-bar {position:sticky;top:0;z-index:6;width:100%;background:#fff;border-bottom:1px solid var(--line)}
+.halo-nav {width:var(--page);min-height:64px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.halo-nav nav,.halo-actions,.halo-jumps {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:24px}
+.halo-nav a,.halo-jumps a,.halo-actions a {text-decoration:none}
+#community-page .halo-brand {white-space:nowrap;font-size:21px;letter-spacing:-.035em;font-weight:650}
+.halo-o {display:inline-block;width:.65em;height:.65em;vertical-align:-.015em;margin:0 -.04em}
+.halo-nav nav a,.halo-jumps a {font-size:14px}
+.halo-nav .halo-to-work {padding:5px 14px;border:1px solid var(--line);border-radius:20px}
+.halo-nav a:hover,.halo-jumps a:hover,.reading-more:hover,.learning-all:hover {text-decoration:underline;text-underline-offset:4px}
+.halo-hero {width:100%;text-align:center;color:#000;margin-bottom:clamp(32px,4vw,60px)}
+.halo-lead {padding:clamp(60px,8vw,104px) 16px 28px}
+.halo-lead h1 {font:650 clamp(44px,6.1vw,84px)/1.1 "Helvetica Neue",Arial,"PingFang SC",sans-serif;letter-spacing:-.045em;margin:0}
+.halo-lead p {margin:19px auto 24px;color:var(--muted);font-size:clamp(16px,1.4vw,20px);line-height:1.6}
+.halo-actions {gap:10px}
+#community-page .halo-actions :is(a,button) {border:1px solid var(--line);background:white;border-radius:30px;color:#000;padding:9px 19px;cursor:pointer;font-weight:550;line-height:1.5;font-size:14px}
+#community-page .halo-actions a {background:#000;border-color:#000;color:#fff}
+.halo-actions [hidden] {display:none}
+.halo-jumps {padding:0 12px}
+.halo-community .co-section .co-section-head {display:block;text-align:center;margin:0 auto 28px}
+.halo-community .co-section-head h2 {color:#000;font-size:clamp(26px,2.7vw,38px);font-weight:650;text-align:center;margin:0;letter-spacing:-.035em}
+.halo-community #co-reports {padding:clamp(20px,3.5vw,40px);border:0;border-radius:18px;background:var(--field);box-shadow:none;backdrop-filter:none}
+#co-reports .co-band--reports {display:block;background:none;border:0;box-shadow:none;min-height:0}
+#co-reports .co-band-intro,#co-reports .co-band-content {padding:0;border:0;min-height:0;background:none}
+#co-reports .co-band-intro::before,#co-reports .co-band-intro::after {content:none}
+#co-reports-title {font-size:clamp(22px,2.1vw,30px);letter-spacing:-.025em;font-weight:650;color:#000;margin:0}
+#co-reports .co-band-head {margin:6px 0 16px}
+#co-reports .co-band-head strong {font-size:14px;color:var(--muted);font-weight:500}
+#co-reports .co-report-workspace {display:block}
+#co-reports .co-report-search,#co-reports select {background:#fff;border:1px solid var(--line);color:#000;box-shadow:none}
+#co-reports .co-report-search span {color:#666}
+#co-reports .co-glass-action,#co-projects .co-tool-actions .co-glass-action {background:#fff;color:#000;border:1px solid var(--line);box-shadow:none;font-size:14px}
+#co-reports .co-glass-action--strong,#co-projects .co-tool-actions .co-tool-primary {background:#000;color:#fff;border-color:#000}
+.reading-grid,.learning-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.reading-column {display:flex;flex-direction:column;gap:14px;padding:24px 24px 20px;border-top:2px solid #111;border-bottom:1px solid var(--line)}
+.reading-column h3,.learning-link h3 {color:#000;margin:0;font-size:22px;letter-spacing:-.025em;line-height:1.35;font-weight:650}
+#community-page .reading-entry {display:grid;gap:5px;padding:13px 0;color:#000;text-decoration:none;border-top:1px solid var(--line)}
+.reading-entry strong {font-size:16px;line-height:1.5;font-weight:550;overflow-wrap:anywhere}
+.reading-entry span {color:var(--muted);font-size:13px;line-height:1.45}
+#community-page a.reading-entry:hover strong {text-decoration:underline;text-underline-offset:4px}
+#community-page .reading-more,#community-page .learning-all {align-self:flex-start;font-size:14px;color:#000;text-underline-offset:4px}
+.reading-more {margin-top:auto;text-decoration:none}
+#community-page .learning-link {position:relative;display:block;padding:clamp(22px,2.8vw,34px);border-radius:16px;background:var(--card);color:#000;text-decoration:none}
+.learning-link p {margin:12px 0 0;color:var(--muted);font-size:16px;line-height:1.65}
+.learning-link h3 {padding-right:26px}
+.learning-link>span {position:absolute;top:clamp(20px,2.8vw,34px);right:clamp(20px,2.8vw,34px);font-size:19px}
+.learning-link:hover h3 {text-decoration:underline;text-underline-offset:4px}
+.learning-all {display:table;margin:16px auto 0}
+#co-projects .co-project-carousel .co-projects {align-items:stretch;scrollbar-color:#bbb transparent}
+#co-projects .co-project-carousel .co-tool-card {height:auto;min-height:0;padding:0;background:var(--card);border:0;border-radius:16px;box-shadow:none;opacity:1;filter:none;transform:none}
+#co-projects .co-tool-card .co-tool-copy {padding:clamp(20px,3vw,40px);background:transparent}
+#co-projects .co-tool-meta span {color:#555;background:none;border:0;padding:0;font-size:14px}
+#co-projects .co-tool-copy h3 {color:#000;font-size:clamp(21px,2vw,28px);line-height:1.35}
+#co-projects .co-tool-copy p,#co-projects .co-tool-copy li {color:var(--muted);background:none;font-size:15px}
+#co-projects .co-tool-copy li::before {background:#777}
+#co-projects .co-project-controls {background:#fff;box-shadow:none}
+#co-projects .co-project-controls button {background:#fff;border:1px solid var(--line);color:#000;box-shadow:none}
+.halo-community .co-site-footer.co-footer-compact {width:100%;margin:0;padding:44px max(5vw,calc((100% - 1160px)/2));border:0;border-radius:0;background:#0a0a0a;color:white}
+.halo-community .co-site-footer.co-footer-compact>.co-footer-top,.halo-community .co-site-footer.co-footer-compact>.co-footer-copy {background:none;border:0;box-shadow:none}
+.halo-community .co-footer-top .co-footer-bio h3,.halo-community .co-footer-copy strong,.halo-community .co-footer-top .co-footer-social h3 {color:#fff}
+.halo-community .co-footer-social h3 {font-size:15px;letter-spacing:normal}
+.halo-community .co-footer-top .co-footer-bio p,.halo-community .co-footer-copy p {color:#bfbfbf;font-size:14px}
+#community-page .co-site-footer .co-bio-actions :is(a,button),#community-page .co-site-footer .co-bio-actions button[aria-pressed=true] {background:#fff;color:#000;border:1px solid #fff;box-shadow:none;font-size:14px;backdrop-filter:none}
+#community-page .co-site-footer .co-bio-actions :is(a,button):hover {background:#dedede;border-color:#dedede}
+#community-page .co-site-footer .co-bio-actions button b {background:#eee;color:#000}
+#community-page .co-site-footer :is(.co-social-trigger,.co-footer-links button) {color:#fff;background:#0a0a0a;border:0;box-shadow:none;font-size:14px}
+#community-page .co-site-footer :is(.co-social-trigger,.co-footer-links button):hover {text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){
- .halo-nav,.halo-community .co-section{width:calc(100% - 32px)}
- .halo-nav{min-height:56px}.halo-nav nav{gap:10px}.halo-nav nav a{font-size:12px}
- #community-page .halo-brand{font-size:16px}.halo-brand i{width:21px;height:21px}
- .halo-hero{margin-bottom:38px}.halo-community .co-section{margin-bottom:50px}
- .halo-community .co-site-footer.co-footer-compact{padding:24px 16px}
+ body.halo-community {--page:calc(100% - 32px)}
+ .halo-nav {min-height:54px}.halo-nav nav {gap:10px}
+ #community-page .halo-brand {font-size:18px}
+ .reading-grid,.learning-grid {grid-template-columns:1fr;gap:12px}
+ .reading-column {padding:16px 0;gap:8px}
+ .halo-community .co-site-footer.co-footer-compact {padding:24px 16px}
 }
 @media(max-width:560px){
- .halo-nav nav a:not(.halo-to-work){display:none}.halo-jumps{gap:16px}.halo-lead{padding:62px 16px 36px}
+ .halo-nav nav a:not(.halo-to-work){display:none}.halo-jumps{gap:16px}
  .halo-community .co-site-footer.co-footer-compact>.co-footer-top{grid-template-columns:1fr}
  .halo-community .co-footer-top .co-footer-social{width:auto;border:0;padding:0}
 }
