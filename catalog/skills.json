@@ -63,8 +63,48 @@
       "url": "https://skillhub.cn/skills/@user_be05026d/double-materiality-assessment",
       "name": "双重重要性分析",
       "category": "ESG研究",
-      "summary": "确认议题后生成一份可编辑的 Word 问卷。回收后计算影响与财务重要性，导出矩阵图和议题得分 Excel。",
-      "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/7f4b65eae2e34c76b1f6f67bc4a2e3a3.png"
+      "summary": "从 ESG 议题筛选、一份涵盖影响与财务重要性的问卷到计分审核，生成双重重要性矩阵、议题得分 Excel 和审核记录。",
+      "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/14f741aa20104154a4247dbdc693f35b.png"
+    },
+    {
+      "id": "esg-report-expert",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-report-expert",
+      "name": "ESG报告编制专家",
+      "category": "专家",
+      "summary": "统筹年度报告的议题评估、大纲、收资、写稿和 Word 校核，可从已有成果接续。",
+      "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/03554d6d121b4c00944d13ee4e900e3c.png"
+    },
+    {
+      "id": "esg-report-outline",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-report-outline",
+      "name": "ESG报告大纲编制",
+      "category": "ESG研究",
+      "summary": "将评估结论和适用披露项编排成可编辑、可追溯的报告目录。",
+      "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/e4b7d4c6d77e4e97b61e418fa452e0d0.png"
+    },
+    {
+      "id": "esg-report-collection",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-report-collection",
+      "name": "ESG报告资料清单与回收",
+      "category": "ESG研究",
+      "summary": "维护一份收资总表，按部门生成定性 Word 和定量 Excel，汇总回件及缺项。",
+      "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/770099a50a4f424e9038d23bd989377d.png"
+    },
+    {
+      "id": "esg-report-writing",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-report-writing",
+      "name": "ESG报告撰写",
+      "category": "ESG研究",
+      "summary": "依据确认大纲和已核回件逐章撰写、编辑并交付可审阅的 Word 初稿。",
+      "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/e4ffbfc20b9e4a589c2d9add4c21321e.png"
+    },
+    {
+      "id": "esg-report-review",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-report-review",
+      "name": "ESG报告校核",
+      "category": "ESG研究",
+      "summary": "逐章复核适用披露、证据和数字，在客户指定的 Word 原句添加批注或原生修订。",
+      "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/9c63c3e8fb024f65b0e590f0da82496e.png"
     }
   ]
 }
