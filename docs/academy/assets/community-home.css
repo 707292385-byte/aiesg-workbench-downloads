@@ -3,11 +3,12 @@ body.halo-community {
   --ink: #000;
   --muted: rgba(0,0,0,.5);
   --field: #eef0f2;
-  --card: #f5f5f5;
+  --body-font: "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
+  --heading-font: "Outfit",-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;
   --line: #dedede;
   --page: min(1160px,calc(100% - 80px));
   margin:0; background:#fff; color:var(--ink);
-  font:16px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font:16px/1.6 var(--body-font);
 }
 body.halo-community::before,body.halo-community::after {content:none}
 .halo-community #community-page {max-width:none;padding:0;color:var(--ink)}
@@ -39,7 +40,7 @@ body.halo-community::before,body.halo-community::after {content:none}
 .halo-community .library-section {width:var(--page);min-width:0;padding:28px 0 20px;scroll-margin-top:70px}
 .library-section + .library-section {border-top:1px solid #e5e5e5}
 .library-section>header {display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px}
-.library-section h2 {margin:0;font-size:clamp(21px,2vw,28px);line-height:1.25;font-weight:650;letter-spacing:-.03em}
+.library-section h2 {margin:0;font-size:clamp(21px,2vw,28px);line-height:1.25;font-family:var(--heading-font);font-weight:600;letter-spacing:-.02em}
 .library-section header p {margin:5px 0 0;font-size:14px;color:var(--muted)}
 .library-controls,.rail-buttons {display:flex;gap:10px;align-items:center}
 .rail-buttons {gap:4px}.rail-buttons[hidden]{display:none}
@@ -47,8 +48,9 @@ body.halo-community::before,body.halo-community::after {content:none}
 #community-page .rail-buttons button {height:30px;width:30px;background:#fff;border:1px solid #d6d6d6;color:#111;border-radius:8px;font-size:20px;line-height:1;cursor:pointer}
 #community-page .rail-buttons button:disabled {opacity:.35;cursor:default}
 .library-rail {display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 42px)/4);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:3px 2px 7px;scrollbar-width:thin;scrollbar-color:#ccc transparent}
-#community-page .library-card {min-width:0;display:grid;grid-template-rows:auto auto 1fr auto;align-content:start;gap:6px;padding:16px 18px 12px;text-align:left;text-decoration:none;border:1px solid #e4e4e4;border-radius:13px;background:var(--card);color:#000;scroll-snap-align:start;cursor:pointer}
-#community-page .library-card:hover {border-color:#aaa}
+#community-page .library-card {min-width:0;display:grid;grid-template-rows:auto auto 1fr auto;align-content:start;gap:6px;padding:16px 18px 12px;text-align:left;text-decoration:none;border:1px solid #e7e7e7;border-radius:12px;background:transparent;box-shadow:none;color:#000;scroll-snap-align:start;cursor:pointer}
+#community-page .library-card:hover {border-color:#b8b8b8}
+#community-page .library-card:focus-visible {outline-offset:-2px}
 .library-card-head {display:flex;align-items:center;gap:8px;font-size:13px;color:#555}
 .library-card-head i {display:grid;place-items:center;width:30px;height:30px;color:var(--symbol-ink);background:var(--symbol-bg);border-radius:8px}
 .library-card-head svg {width:18px;height:18px}
@@ -59,13 +61,9 @@ body.halo-community::before,body.halo-community::after {content:none}
 #co-projects {--symbol-ink:#00685a;--symbol-bg:#cceee5}
 #co-ai {--symbol-ink:#7537a0;--symbol-bg:#efdcff}
 .library-card strong,.library-abstract {display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
-.library-card strong {-webkit-line-clamp:2;font-size:17px;font-weight:650;line-height:1.4}
-.library-abstract {-webkit-line-clamp:2;align-self:start;font-size:14px;line-height:1.55;color:var(--muted)}
-.library-meta {display:flex;align-items:end;justify-content:space-between;gap:8px;margin-top:4px;padding-top:7px;border-top:1px solid #dedede;font-size:12px;color:#646464}
-#community-page #co-knowledge .library-card:first-child {background:#191919;color:white;border-color:#191919}
-#co-knowledge .library-card:first-child :is(.library-card-head,.library-abstract,.library-meta) {color:#ddd}
-#co-knowledge .library-card:first-child .library-card-head i {background:#aab8ff;color:#202b6e}
-#co-knowledge .library-card:first-child .library-meta {border-color:#484848}
+.library-card strong {-webkit-line-clamp:2;font-family:var(--heading-font);font-size:16px;font-weight:500;line-height:1.5}
+.library-abstract {-webkit-line-clamp:2;align-self:start;font-size:13px;line-height:1.55;color:var(--muted)}
+.library-meta {display:flex;align-items:end;justify-content:space-between;gap:8px;margin-top:4px;padding-top:7px;font-size:12px;color:#646464}
 #library-tool {width:min(440px,calc(100% - 32px));padding:26px;border:1px solid #ddd;border-radius:16px;color:#111}
 #library-tool::backdrop {background:#0006}
 #library-tool h2 {margin:0 36px 10px 0;font-size:22px}
