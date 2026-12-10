@@ -14,6 +14,10 @@
   let likePending = false;
   let knownLikes = null;
   const iconPaths = {
+    assess: '<path d="M4 19h16M6 15v-4m6 4V7m6 8V4"/>',
+    document: '<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',
+    checklist: '<path d="m3 7 2 2 3-4m-5 11 2 2 3-4m3-7h9m-9 9h9"/>',
+    tools: '<path d="M13 5a5 5 0 0 0-6 6l-4 4a3 3 0 0 0 4 4l4-4a5 5 0 0 0 6-6l-3 3-3-3 4-4z"/>',
     methods: '<path d="M4 5.5c2.7-1.2 5.1-1.2 8 0v13c-2.9-1.2-5.3-1.2-8 0z"/><path d="M12 5.5c2.9-1.2 5.3-1.2 8 0v13c-2.7-1.2-5.1-1.2-8 0z"/><path d="M12 5.5v13"/>',
     news: '<path d="M4 17.5h16"/><path d="m5 13 4-4 3 2 6-6"/><path d="M15 5h3v3"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
@@ -331,7 +335,7 @@
   function libraryCard(item) {
     const title = escapeHtml(item.title);
     const meta = [item.source, item.date].filter(Boolean).map(escapeHtml).join(' · ');
-    const content = '<span class="library-card-head"><i aria-hidden="true">' + svgIcon(item.icon) + '</i><span>' + escapeHtml(item.category) + '</span></span>'
+    const content = '<span class="library-card-head"><i data-symbol="' + item.icon + '" aria-hidden="true">' + svgIcon(item.icon) + '</i><span>' + escapeHtml(item.category) + '</span></span>'
       + '<strong>' + title + '</strong><span class="library-abstract">' + escapeHtml(item.summary) + '</span>'
       + '<span class="library-meta">' + meta + '<span aria-hidden="true">↗</span></span>';
     if (item.toolKey) return '<button class="library-card" type="button" data-tool-key="' + escapeHtml(item.toolKey) + '">' + content + '</button>';
@@ -393,14 +397,14 @@
   function render(publicData) {
     const root=document.getElementById('community-page');
     if(!root)return;
-    const methods=standards.map(item=>({title:item.title,category:item.type,source:'知识学堂',summary:item.summary||item.detail,icon:'methods',url:pageHref('standard.html',{id:item.id})}));
+    const methods=standards.map(item=>({title:item.title,category:item.type,source:'知识学堂',summary:item.summary||item.detail,icon:item.type==='披露规则'?'document':item.type==='可持续评估'?'assess':'methods',url:pageHref('standard.html',{id:item.id})}));
     const updates=publicObservations(publicData).filter(item=>item.id).slice(0,6).map(item=>({title:item.title,summary:item.summary||item.content?.find(b=>b.type==='lead')?.text||'',category:item.category||'资讯',source:cardPublisher(item),date:item.date,icon:'news',url:pageHref('observation.html',{id:item.id})}));
     const research=publicInsights(publicData).slice(0,3).map(item=>({title:item.title,summary:item.summary||'',category:'研究洞察',source:cardPublisher(item),date:item.date,icon:'methods',url:item.url,external:true}));
     const news=[...updates,...research].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-    const tools=projectTools.map(t=>({title:t.title,category:t.key==='research'?'专业技能':'项目工具',source:t.status,summary:t.description,icon:t.key==='research'?'methods':'map',toolKey:t.key}));
+    const tools=projectTools.map(t=>({title:t.title,category:t.key==='research'?'专业技能':'项目工具',source:t.status,summary:t.description,icon:({reports:'document',materiality:'assess',todo:'checklist',workbench:'tools',research:'search'})[t.key],toolKey:t.key}));
     const articles=window.AIPracticeData.articles;
     const featured=['esg-research','prompt','feishu-setup','codex','ima','context'];
-    const learning=featured.map(id=>articles.find(a=>a.id===id)).filter(Boolean).map(a=>({title:a.title,summary:a.summary,category:a.kind,source:window.AIPracticeData.categories.find(c=>c.id===a.category)?.name,icon:'ai',url:pageHref('ai.html',{id:a.id})}));
+    const learning=featured.map(id=>articles.find(a=>a.id===id)).filter(Boolean).map(a=>({title:a.title,summary:a.summary,category:a.kind,source:window.AIPracticeData.categories.find(c=>c.id===a.category)?.name,icon:a.category==='basics'?'methods':a.category==='tools'?'tools':'ai',url:pageHref('ai.html',{id:a.id})}));
     root.innerHTML='<div class="co-home">'
       + `<header class="halo-bar"><div class="halo-nav">
         <h1><a class="halo-brand" href="#community-page" aria-label="Halo ESG 社区">Hal<img class="halo-o" src="assets/halo-ring.svg" alt=""> ESG 社区</a></h1>
