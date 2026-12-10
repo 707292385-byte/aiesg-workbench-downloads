@@ -479,6 +479,7 @@
           <a class="halo-brand" href="#community-page" aria-label="Halo ESG 社区">Hal<img class="halo-o" src="assets/halo-ring.svg" alt=""> ESG 社区</a>
           <nav aria-label="社区导航">
             <a href="#co-knowledge">方法与资讯</a>
+            <button type="button" data-open-account hidden>登录 / 注册</button>
             <a href="${pageHref('profile.html')}">关于 Xiao〇</a>
             <a class="halo-to-work" href="https://707292385-byte.github.io/aiesg-workbench-downloads/" target="_blank" rel="noopener">HaloWork 工作台 ↗</a>
           </nav>
@@ -487,9 +488,7 @@
           <div class="halo-lead">
             <h1 id="halo-community-title" aria-label="Halo ESG 社区">Hal<img class="halo-o" src="assets/halo-ring.svg" alt=""> ESG 社区</h1>
             <p>查阅企业报告，研究披露与评级方法，<br>交流 AI 在 ESG 工作中的实际用法。</p>
-            <div class="halo-actions"><a href="#co-reports">查询 ESG 报告</a><button type="button" data-open-community-join aria-haspopup="dialog" aria-controls="co-join-dialog">加入交流群</button><button type="button" data-open-account hidden>登录 / 注册</button></div>
           </div>
-          <nav class="halo-jumps" aria-label="探索社区"><a href="#co-knowledge">学习知识</a><a href="#co-ai">AI 入门与实践</a><a href="#co-projects">项目与工具</a></nav>
         </section>`
       + reportEntry()
       + '<section class="co-section" id="co-knowledge">' + sectionHead('方法与资讯')
@@ -499,15 +498,28 @@
       + readingColumn('研究洞察', 'insights.html', recentInsights.map(item => readingEntry(item.title, item.url, cardPublisher(item), item.date, true)).join('') || emptyState('暂无研究报告'))
       + '</div></section>'
       + '<section class="co-section" id="co-ai">' + sectionHead('AI 入门与实践')
-      + '<div class="learning-grid">' + [
-        {id:'tools', title:'工具介绍', description:'了解 Codex、WorkBuddy 和 IMA 在日常工作中的用法。'},
-        {id:'basics', title:'基础知识', description:'从提示词、上下文和工具连接开始。'},
-        {id:'practice', title:'实操经验', description:'跟着 ESG 调研案例，制作问卷、整理答卷、撰写报告。'}
-      ].map(item => '<a class="learning-link" href="' + pageHref('ai.html', {category:item.id}) + '"><h3>' + item.title + '</h3><p>' + item.description + '</p><span aria-hidden="true">↗</span></a>').join('')
-      + '</div><a class="learning-all" href="' + pageHref('ai.html') + '">查看全部文章 →</a></section>'
+      + `<div class="learning-shelf">
+          <article class="learning-feature">
+            <a class="learning-category" href="${pageHref('ai.html',{category:'practice'})}">实操经验 <span aria-hidden="true">→</span></a>
+            <h3><a href="${pageHref('ai.html',{series:'feishu-practice'})}">用飞书做调研<br>从问卷到数据看板</a></h3>
+            <ul class="learning-steps">${[
+              ['feishu-setup','连接飞书'],['feishu-plan','排期与出题'],
+              ['feishu-form','发放与回收'],['feishu-report','读数与出图']
+            ].map(([id,title]) => '<li><a href="'+pageHref('ai.html',{id})+'">'+title+' <span aria-hidden="true">↗</span></a></li>').join('')}</ul>
+          </article>
+          <article class="learning-index">
+            <h3><a href="${pageHref('ai.html',{category:'tools'})}">工具介绍 <span aria-hidden="true">→</span></a></h3>
+            <ul><li><a href="${pageHref('ai.html',{id:'codex'})}">用 Codex 处理项目文件</a></li>
+                <li><a href="${pageHref('ai.html',{id:'mineru'})}">用 MinerU 解析复杂文档</a></li></ul>
+          </article>
+          <article class="learning-index">
+            <h3><a href="${pageHref('ai.html',{category:'basics'})}">基础知识 <span aria-hidden="true">→</span></a></h3>
+            <ul><li><a href="${pageHref('ai.html',{id:'prompt'})}">提示词该怎样交代任务？</a></li>
+                <li><a href="${pageHref('ai.html',{id:'context'})}">AI 的回答用到了哪些上下文？</a></li></ul>
+          </article>
+        </div><a class="learning-all" href="${pageHref('ai.html')}">查看全部文章 →</a></section>`
       + '<section class="co-section" id="co-projects">' + sectionHead('项目与工具') + renderProjects() + '</section>'
 
-      + '<dialog id="co-join-dialog" class="co-join-dialog" aria-labelledby="co-join-title" aria-describedby="co-join-tip"><div class="co-join-head"><div><small>Xiao〇 ESG社区</small><h3 id="co-join-title">加入交流群</h3></div><button type="button" data-close-community-join aria-label="关闭入群窗口" autofocus>×</button></div><p id="co-join-tip">一起交流 ESG、AI 与工作中的实践。<br>群二维码 7 天内有效，过期请添加微信申请入群。</p><div class="co-join-codes"><section><h4>扫码加入交流群</h4><div class="co-join-qr"><img src="assets/community/qr-wechat-group-20261112.png" alt="Xiao〇交流群二维码"></div><p>使用微信扫一扫</p></section><section><h4>添加 Xiao〇 微信</h4><div class="co-join-qr co-qr-window co-qr-window--wechat"><img src="assets/community/qr-wechat-source.jpg" alt="Xiao〇个人微信二维码"></div><p>添加时请备注“ESG交流群”</p></section></div></dialog>'
       + '<dialog class="co-support-dialog" id="co-support-dialog"><h3>打赏支持Xiao〇社区</h3><p>如果这个社区对您有价值，不妨打赏支持一下我吧，<br>我将专注于持续优化产品体验。</p><div class="co-support-qr"><img src="assets/community/qr-support-wechat.jpg" alt="微信收款码"></div><button type="button" data-close-support>关闭</button></dialog>'
       + renderContactDialog()
       + '<dialog id="co-info-dialog" class="co-join-dialog co-info-dialog" aria-labelledby="co-info-title"><div class="co-join-head"><h3 id="co-info-title"></h3><button type="button" data-close-community-info aria-label="关闭说明" autofocus>×</button></div><div class="co-info-body" id="co-info-body"></div></dialog>'
@@ -913,19 +925,6 @@
     if (internalLink) {
       const destination = new URL(internalLink.href, location.href);
       if (destination.origin === location.origin && /\.html$/.test(destination.pathname)) notifyHost(destination.pathname.split('/').pop());
-    }
-    if (event.target.closest('[data-open-community-join]')) {
-      document.getElementById('co-join-dialog')?.showModal();
-      return;
-    }
-    if (event.target.closest('[data-close-community-join]')) {
-      document.getElementById('co-join-dialog')?.close();
-      return;
-    }
-    if (event.target.id === 'co-join-dialog') {
-      const rect = event.target.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.target.close();
-      return;
     }
     const formTrigger = (event.target.closest('#community-page [data-open-community-form]') || event.target.closest('#profile-page [data-open-community-form]'));
     if (formTrigger) {
