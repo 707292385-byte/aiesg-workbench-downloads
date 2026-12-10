@@ -83,12 +83,12 @@
   const projectTools = [
     {
       key: 'workbench',
-      title: 'AI×ESG 工作台',
+      title: 'HaloWork 工作台',
       label: 'PROJECT 01',
       status: '可下载体验',
       description: '面向 ESG 咨询与企业实践的本地工作平台，把项目、任务、客户、知识和 AI 工具放进同一套工作流程。',
       features: ['项目与任务协同', '客户与项目资料', '知识学堂与报告查询', '可扩展的 AI Skill'],
-      help: '../help/',
+      help: 'https://707292385-byte.github.io/aiesg-workbench-downloads/',
       download: 'https://github.com/707292385-byte/aiesg-workbench-downloads/releases'
     },
     {
@@ -375,7 +375,7 @@
 
   function renderProjects() {
     const visual = item => item.key === 'workbench'
-      ? '<div class="co-tool-visual co-tool-visual--workbench" aria-hidden="true"><div class="co-mini-appbar"><i></i><i></i><i></i><strong>AI×ESG</strong></div><div class="co-mini-workspace"><aside><b></b><i></i><i></i><i></i></aside><main><span>今日工作</span><div><b></b><b></b><b></b></div><p><i></i><i></i><i></i></p></main></div></div>'
+      ? '<div class="co-tool-visual co-tool-visual--workbench" aria-hidden="true"><div class="co-mini-appbar"><i></i><i></i><i></i><strong>HaloWork</strong></div><div class="co-mini-workspace"><aside><b></b><i></i><i></i><i></i></aside><main><span>今日工作</span><div><b></b><b></b><b></b></div><p><i></i><i></i><i></i></p></main></div></div>'
       : item.key === 'materiality'
         ? '<div class="co-tool-visual co-tool-visual--materiality" aria-hidden="true"><div class="co-materiality-axis"><span>影响重要性</span><small>财务重要性</small><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'
         : item.key === 'research'
@@ -503,7 +503,22 @@
     const insights = publicInsights(publicData);
     const recentInsights = insights.slice(0, 3);
     root.innerHTML = '<div class="co-home">'
-      + '<header class="co-hero"><button type="button" class="co-member-trigger co-glass-action" data-open-account hidden>登录 / 注册</button><button type="button" class="co-join-trigger co-glass-action" data-open-community-join aria-haspopup="dialog" aria-controls="co-join-dialog"><span aria-hidden="true">' + svgIcon('person') + '</span>加入交流群</button><div><span class="co-eyebrow">XIAO〇 · ESG COMMUNITY</span><h2>让知识连接可持续未来</h2><p>一起看懂 ESG 方法，交流工作中的真实问题。<br>知识解读、资讯动态与实践工具，在这里连接。</p><nav class="co-hero-nav" aria-label="探索社区"><a class="co-glass-action co-glass-action--strong" href="#co-reports">查询报告</a><a class="co-glass-action" href="#co-knowledge">学习知识</a><a class="co-glass-action" href="#co-ai">AI入门与实践</a><a class="co-glass-action" href="#co-projects">项目与工具</a><a class="co-glass-action" href="' + pageHref('profile.html') + '">关于 Xiao〇</a></nav></div></header>'
+      + `<header class="halo-bar"><div class="halo-nav">
+          <a class="halo-brand" href="#community-page"><i aria-hidden="true"></i>Halo ESG 社区</a>
+          <nav aria-label="社区导航">
+            <a href="#co-knowledge">方法与资讯</a>
+            <a href="${pageHref('profile.html')}">关于 Xiao〇</a>
+            <a class="halo-to-work" href="https://707292385-byte.github.io/aiesg-workbench-downloads/" target="_blank" rel="noopener">HaloWork 工作台 ↗</a>
+          </nav>
+        </div></header>
+        <section class="halo-hero" aria-labelledby="halo-community-title">
+          <div class="halo-lead">
+            <h1 id="halo-community-title">Halo ESG 社区</h1>
+            <p>查阅企业报告，研究披露与评级方法，<br>交流 AI 在 ESG 工作中的实际用法。</p>
+            <div class="halo-actions"><a href="#co-reports">查询 ESG 报告</a><button type="button" data-open-community-join aria-haspopup="dialog" aria-controls="co-join-dialog">加入交流群</button><button type="button" data-open-account hidden>登录 / 注册</button></div>
+          </div>
+          <nav class="halo-jumps" aria-label="探索社区"><a href="#co-knowledge">学习知识</a><a href="#co-ai">AI 入门与实践</a><a href="#co-projects">项目与工具</a></nav>
+        </section>`
       + reportEntry()
       + '<section class="co-section" id="co-knowledge">' + sectionHead('01', 'methods', '学习知识', '方法拆解、资讯动态与研究洞察')
       + '<article class="co-band"><div class="co-band-intro"><div class="co-line-art" aria-hidden="true"><svg viewBox="0 0 144 116" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 26q24-10 48 2v57q-24-12-48-2zM68 28q24-12 48-2v57q-24-10-48 0zM30 40l25 2m-25 10 25 2m26-12 24-2m-24 14 24-2"/><path d="M128 30v35m-8-23h16M14 98h116"/><circle cx="130" cy="84" r="7"/></svg></div><h3>方法与知识</h3><p>把评级方法与披露规则拆成可逐页阅读的知识体系。</p></div><div class="co-band-content"><div class="co-band-head"><a class="co-more co-glass-action co-glass-action--compact" href="' + pageHref('index.html') + '">查看更多</a></div><div class="co-items">'

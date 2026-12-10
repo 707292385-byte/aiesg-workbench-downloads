@@ -1,0 +1,50 @@
+body.halo-community{background:#fff;color:#172724}
+body.halo-community::before,body.halo-community::after{content:none}
+.halo-community #community-page{max-width:none;padding:0}
+.halo-community .co-home{display:flex;flex-direction:column;align-items:center;gap:0;padding:0;min-width:0}
+.halo-community .co-section,.halo-community .co-site-footer{width:min(1160px,calc(100% - 80px));margin:0 auto 78px;scroll-margin-top:82px}
+.halo-bar{position:sticky;z-index:6;top:0;width:100%;background:#fffffff2;border-bottom:1px solid #e4e9e7;backdrop-filter:blur(14px)}
+.halo-nav{width:min(1160px,calc(100% - 80px));min-height:62px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.halo-nav a,.halo-jumps a,.halo-actions a{text-decoration:none}
+.halo-nav nav,.halo-actions,.halo-jumps{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.halo-nav nav{gap:26px}
+#community-page .halo-brand{display:inline-flex;align-items:center;gap:9px;color:#122924;font-size:20px;font-weight:700;letter-spacing:-.03em}
+.halo-brand i{width:25px;height:25px;border-radius:50%;background:conic-gradient(from 20deg,#25cdbc,#30d1d7,#657dee,#2ed6c4,#25cdbc);mask:radial-gradient(circle,transparent 47%,#000 50%)}
+.halo-nav nav a,.halo-jumps a{color:#344944;font-size:14px;font-weight:550}
+.halo-nav .halo-to-work{border:1px solid #c8d4d0;border-radius:24px;padding:7px 16px}
+.halo-nav a:hover,.halo-jumps a:hover{text-decoration:underline;text-underline-offset:4px}
+.halo-hero{position:relative;width:100%;overflow:hidden;isolation:isolate;text-align:center;margin-bottom:60px;background:#f4faf7}
+.halo-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#f8fbfa 0%,#f4f9f6e6 33%,#e6f3ef78 68%,#fffffff5 100%),url("community/ocean-coast-20261026.jpg") center 45%/cover}
+.halo-lead{padding:clamp(68px,8vw,112px) 18px 48px}
+.halo-lead h1{margin:0;color:#102823;letter-spacing:-.04em;font-size:clamp(42px,6.6vw,88px);line-height:1.12;font-weight:700}
+.halo-lead p{margin:19px auto 26px;color:#304d46;font-size:clamp(16px,1.6vw,20px);line-height:1.6}
+.halo-actions{gap:10px}
+#community-page .halo-actions a,#community-page .halo-actions button{border:1px solid #bbccc6;background:#fff;border-radius:24px;color:#163d32;padding:10px 20px;cursor:pointer;font-size:14px;font-weight:650;line-height:1.5}
+#community-page .halo-actions a{background:#193f35;border-color:#193f35;color:white}
+.halo-actions [hidden]{display:none}
+.halo-jumps{gap:24px;padding:0 10px 20px}
+.halo-community .co-section .co-section-head{display:grid;grid-template-columns:1fr;justify-items:center;gap:8px;margin:0 auto 28px;text-align:center}
+.halo-community .co-section-head>b,.halo-community .co-section-head>.co-section-icon{display:none}
+.halo-community .co-section .co-section-head h2{color:#111;font-size:clamp(26px,3.3vw,40px);text-align:center}
+.halo-community .co-section .co-section-head p{display:block;margin:0;text-align:center;color:#55615d;font-size:14px}
+.halo-community .co-section .co-section-head>a{margin:3px auto 0}
+.halo-community .co-report-entry{padding:clamp(18px,2.8vw,32px);background:#eef0f2;border:0;box-shadow:none;backdrop-filter:none}
+.halo-community #co-knowledge .co-band{border:1px solid #e3e9e6;background:#fff;box-shadow:none}
+.halo-community .co-site-footer.co-footer-compact{margin:0;width:100%;padding:38px max(5vw,calc((100% - 1160px)/2));border:0;border-radius:0;background:#101714;color:#edf2ef}
+.halo-community .co-site-footer.co-footer-compact>.co-footer-top,.halo-community .co-site-footer.co-footer-compact>.co-footer-copy{background:none;border:0;box-shadow:none}
+.halo-community .co-footer-top .co-footer-bio h3,.halo-community .co-footer-copy strong,.halo-community .co-footer-platforms .co-social-trigger,.halo-community .co-footer-top .co-footer-social h3{color:#f3f7f5}
+.halo-community .co-footer-top .co-footer-bio p,.halo-community .co-footer-copy p{color:#bfcfc7}
+.halo-community :focus-visible{outline:3px solid #138e82;outline-offset:3px}
+@media(max-width:760px){
+ .halo-nav,.halo-community .co-section{width:calc(100% - 32px)}
+ .halo-nav{min-height:56px}.halo-nav nav{gap:10px}.halo-nav nav a{font-size:12px}
+ #community-page .halo-brand{font-size:16px}.halo-brand i{width:21px;height:21px}
+ .halo-hero{margin-bottom:38px}.halo-community .co-section{margin-bottom:50px}
+ .halo-community .co-site-footer.co-footer-compact{padding:24px 16px}
+}
+@media(max-width:560px){
+ .halo-nav nav a:not(.halo-to-work){display:none}.halo-jumps{gap:16px}.halo-lead{padding:62px 16px 36px}
+ .halo-community .co-site-footer.co-footer-compact>.co-footer-top{grid-template-columns:1fr}
+ .halo-community .co-footer-top .co-footer-social{width:auto;border:0;padding:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
