@@ -81,6 +81,7 @@
     { image: 'assets/community/offer-business.png', title: '商务合作', description: '欢迎内容共创、培训合作、产品试用与沟通。' }
   ];
   const projectTools = [
+    {key:'reports', title:'ESG 报告批量下载', status:'便携版', description:'按企业、行业和年度筛选上市公司报告，在线查看原文，或将选中的报告批量保存到电脑。', features:['按企业与行业筛选','批量下载与断点继续'], tool:'reports.html'},
     {
       key: 'workbench',
       title: 'HaloWork 工作台',
@@ -325,201 +326,93 @@
     if (item.org || item.publisher) return String(item.org || item.publisher);
     const facts = (item.content || []).filter(block => block.type === 'facts').flatMap(block => block.items || []);
     const publisher = facts.find(fact => /^(发布机构|发布单位|发布方)$/.test(fact.label));
-    return publisher ? String(publisher.value).replace(/[，,]\s*20\d{2}年.*$/, '') : '发布机构未标注';
+    return publisher ? String(publisher.value).replace(/[，,]\s*20\d{2}年.*$/, '') : '';
   }
-  function readingEntry(title, url, source, date, external = false) {
-    const meta = [source, date].filter(Boolean).map(escapeHtml).join(' · ');
-    const text = '<strong>' + escapeHtml(title) + '</strong>' + (meta ? '<span>' + meta + '</span>' : '');
-    if (!url) return '<article class="reading-entry">' + text + '</article>';
-    return '<a class="reading-entry" href="' + escapeHtml(url) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + text + '</a>';
-  }
-
-  function readingColumn(title, path, entries) {
-    return '<article class="reading-column"><h3>' + title + '</h3><div>' + entries + '</div><a class="reading-more" href="' + pageHref(path) + '" aria-label="查看更多' + title + '">查看更多 <span aria-hidden="true">→</span></a></article>';
-  }
-
-  function sectionHead(title, action = '') {
-    return '<div class="co-section-head"><h2>' + title + '</h2>' + action + '</div>';
+  function libraryCard(item) {
+    const title = escapeHtml(item.title);
+    const meta = [item.source, item.date].filter(Boolean).map(escapeHtml).join(' · ');
+    const content = '<span class="library-card-head"><i aria-hidden="true">' + svgIcon(item.icon) + '</i><span>' + escapeHtml(item.category) + '</span></span>'
+      + '<strong>' + title + '</strong><span class="library-abstract">' + escapeHtml(item.summary) + '</span>'
+      + '<span class="library-meta">' + meta + '<span aria-hidden="true">↗</span></span>';
+    if (item.toolKey) return '<button class="library-card" type="button" data-tool-key="' + escapeHtml(item.toolKey) + '">' + content + '</button>';
+    const external = item.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+    return '<a class="library-card" href="' + escapeHtml(item.url) + '"' + external + '>' + content + '</a>';
   }
 
-  function reportEntry() {
-    return '<section class="co-section co-report-entry" id="co-reports" aria-labelledby="co-reports-title">'
-      + '<div class="co-band co-band--reports"><div class="co-band-intro"><h2 id="co-reports-title">ESG 报告查询</h2></div>'
-      + '<div class="co-band-content"><div class="co-band-head"><strong data-report-summary>A股与港股 · 企业报告检索</strong><a class="co-more co-glass-action co-glass-action--compact" href="' + reportPageHref() + '">进入报告库</a></div>'
-      + '<div class="co-report-workspace">'
-      + '<div class="co-report-controls"><form class="co-report-form" id="co-report-form"><label class="co-report-search"><span>' + svgIcon('search') + '</span><input name="q" type="search" placeholder="搜索企业名称、证券代码或报告名称" aria-label="搜索企业名称、证券代码或报告名称"></label>'
-      + '<div class="co-report-filters"><select name="industry" aria-label="报告查询行业"><option value="">全部行业</option></select><select name="year" aria-label="报告查询年度"><option value="">全部年度</option><option value="2025">2025年度</option><option value="2024">2024年度</option><option value="2023">2023年度</option><option value="2022">2022年度</option><option value="2021">2021年度</option></select><button type="submit" class="co-glass-action co-glass-action--strong">查询报告</button></div></form>'
-      + '</div></div></div></div></section>';
+  function librarySection(id, title, description, cards, links = []) {
+    const more = links.map(([label,path])=>'<a href="' + pageHref(path) + '">' + label + ' ↗</a>').join('');
+    return `<section class="library-section" id="${id}" aria-labelledby="${id}-title">
+      <header><div><h2 id="${id}-title">${title}</h2><p>${description}</p></div>
+      <div class="library-controls">${more}<div class="rail-buttons" hidden>
+        <button type="button" data-direction="-1" aria-controls="${id}-cards" aria-label="上一组${title}">‹</button>
+        <button type="button" data-direction="1" aria-controls="${id}-cards" aria-label="下一组${title}">›</button>
+      </div></div></header>
+      <div class="library-rail" id="${id}-cards">${cards.length ? cards.map(libraryCard).join('') : '<p>暂无内容</p>'}</div>
+    </section>`;
   }
 
-  function renderProjects() {
-    const cards = [...projectTools].sort((a,b) => ['materiality','workbench','todo','research'].indexOf(a.key) - ['materiality','workbench','todo','research'].indexOf(b.key)).map(item => {
-      const tags = item.features.map(feature => '<li>' + escapeHtml(feature) + '</li>').join('');
-      const actions = item.help
-        ? '<div class="co-tool-actions"><a class="co-tool-primary co-glass-action co-glass-action--strong" href="' + item.help + '" target="_blank" rel="noopener">查看介绍</a><a class="co-glass-action" href="' + item.download + '" target="_blank" rel="noopener noreferrer">下载安装</a></div>'
-        : item.tool
-          ? '<div class="co-tool-actions co-tool-actions--dual"><a class="co-tool-primary co-glass-action co-glass-action--strong" href="' + pageHref(item.tool) + '">在线版</a>'
-            + (item.skillDownload
-              ? '<a class="co-glass-action" href="' + escapeHtml(item.skillDownload) + '" target="_blank" rel="noopener noreferrer">Skill 下载</a>'
-              : '<span class="co-tool-action-placeholder" aria-disabled="true"><b>Skill 下载</b><small>整理中</small></span>')
-            + '</div>'
-          : item.repo
-            ? '<div class="co-tool-actions co-tool-actions--dual"><a class="co-tool-primary co-glass-action co-glass-action--strong" href="' + escapeHtml(item.repo) + '" target="_blank" rel="noopener noreferrer">获取源码</a>'
-              + (item.guide
-                ? '<a class="co-glass-action" href="' + escapeHtml(item.guide) + '" target="_blank" rel="noopener noreferrer">部署指南</a>'
-                : '')
-              + '</div>'
-            : item.skill
-              ? '<div class="co-tool-actions"><a class="co-tool-primary co-glass-action co-glass-action--strong" href="' + escapeHtml(item.skill) + '" target="_blank" rel="noopener noreferrer">安装 Skill</a></div>'
-              : '<small class="co-tool-note">' + escapeHtml(item.note || '完善到可体验状态后开放入口') + '</small>';
-      return '<article class="co-tool-card co-tool-card--' + item.key + '">'
-        + '<div class="co-tool-copy"><div class="co-tool-meta"><span>' + escapeHtml(item.status) + '</span></div><h3>' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.description) + '</p><ul>' + tags + '</ul>' + actions + '</div></article>';
-    }).join('');
-    return '<div class="co-project-carousel"><div class="co-project-controls"><button type="button" data-project-prev aria-label="上一个工具" aria-controls="co-project-track" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span data-project-position aria-live="polite"></span><button type="button" data-project-next aria-label="下一个工具" aria-controls="co-project-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div><div class="co-projects" id="co-project-track" tabindex="0" role="region" aria-label="项目与工具，可横向滚动">' + '<article class="co-tool-card co-tool-card--reports"><div class="co-tool-copy"><div class="co-tool-meta"><span>便携版</span></div><h3>ESG 报告批量下载</h3><p>筛选企业、行业与年度，将所需报告批量保存到电脑。</p><ul><li>自动匹配电脑版本</li><li>解压即用，无需 Python</li><li>暂停、继续与失败重试</li></ul><div class="co-tool-actions"><button type="button" class="co-tool-primary co-glass-action co-glass-action--strong" data-open-report-download>下载便携版</button><a class="co-glass-action" href="' + pageHref('reports.html') + '">在线查询</a></div></div></article>' + cards + '</div></div>';
-  }
-
-  function initializeProjectCarousel() {
-    const track = document.getElementById('co-project-track');
-    if (!track) return;
-    const parent = track.parentElement;
-    const previous = parent.querySelector('[data-project-prev]');
-    const next = parent.querySelector('[data-project-next]');
-    const status = parent.querySelector('[data-project-position]');
-    const cards = [...track.children];
-    let active = Math.max(0, cards.findIndex(card => card.classList.contains('co-tool-card--workbench')));
-    let settling = false;
-    let timer;
-    const center = index => cards[index].offsetLeft + cards[index].offsetWidth / 2 - track.clientWidth / 2;
-    const select = (index, smooth = true) => {
-      active = Math.max(0, Math.min(cards.length - 1, index));
-      cards.forEach((card, i) => card.classList.toggle('is-current', i === active));
-      previous.disabled = active === 0;
-      next.disabled = active === cards.length - 1;
-      status.textContent = (active + 1) + ' / ' + cards.length;
-      settling = true;
-      track.scrollTo({left:center(active), behavior:smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant'});
-      clearTimeout(timer);
-      timer = setTimeout(() => { settling = false; }, 200);
-    };
-    previous.addEventListener('click', () => select(active - 1));
-    next.addEventListener('click', () => select(active + 1));
-    track.addEventListener('scroll', () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        if (settling) { settling = false; return; }
-        let nearest = active;
-        cards.forEach((card, index) => {
-          if (Math.abs(center(index) - track.scrollLeft) < Math.abs(center(nearest) - track.scrollLeft)) nearest = index;
-        });
-        if (nearest !== active) select(nearest);
-      }, 160);
-    }, {passive:true});
-    track.addEventListener('keydown', event => {
-      if (event.target !== track || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
-      event.preventDefault(); select(active + (event.key === 'ArrowLeft' ? -1 : 1));
-    });
-    const resize = () => select(active, false);
-    if (window.ResizeObserver) new window.ResizeObserver(resize).observe(track);
-    else window.addEventListener('resize', resize);
-    select(active, false);
-  }
-
-  function initializeHomeMotion() {
-    const root = document.getElementById('community-page');
-    if (!root || typeof root.querySelectorAll !== 'function') return;
-    const targets = [...root.querySelectorAll('.co-section-head, .co-band, .co-tool-card, .co-about-row, .co-social-area, .co-author-actions')];
-    root.classList.add('co-motion-ready');
-    targets.forEach((node, index) => {
-      node.classList.add('co-motion-item');
-      node.style.setProperty('--co-motion-delay', (index % 4) * 70 + 'ms');
-    });
-    const reduceMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion || typeof window.IntersectionObserver !== 'function') {
-      targets.forEach(node => node.classList.add('is-visible'));
-      return;
-    }
-    const observer = new window.IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
+  function bindLibrary(root) {
+    for (const section of root.querySelectorAll('.library-section')) {
+      const rail = section.querySelector('.library-rail');
+      const controls = section.querySelector('.rail-buttons');
+      const [prev,next] = controls.querySelectorAll('button');
+      const sync = () => {
+        const end = rail.scrollWidth - rail.clientWidth;
+        controls.hidden = end <= 2;
+        prev.disabled = rail.scrollLeft <= 2;
+        next.disabled = rail.scrollLeft >= end - 2;
+      };
+      controls.addEventListener('click', event => {
+        const button = event.target.closest('[data-direction]');
+        if (!button) return;
+        const stride = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+        const steps = Math.max(1,Math.floor((rail.clientWidth + 14) / stride));
+        rail.scrollBy({left:Number(button.dataset.direction)*stride*steps,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    targets.forEach(node => observer.observe(node));
-  }
-  async function initializeReportEntry() {
-    const form = document.getElementById('co-report-form');
-    if (!form) return;
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const values = Object.fromEntries([...new FormData(form)].filter(([, value]) => value.trim()));
-      location.href = reportPageHref(values);
+      rail.addEventListener('scroll',sync,{passive:true});
+      new ResizeObserver(sync).observe(rail);
+      sync();
+    }
+    const dialog = root.querySelector('#library-tool');
+    root.querySelector('#co-projects').addEventListener('click',event=>{
+      const button = event.target.closest('[data-tool-key]');
+      if (!button) return;
+      const tool = projectTools.find(t=>t.key===button.dataset.toolKey);
+      if (!tool) return;
+      dialog.querySelector('h2').textContent=tool.title;
+      dialog.querySelector('p').textContent=tool.description;
+      dialog.querySelector('ul').innerHTML=tool.features.map(line=>'<li>'+escapeHtml(line)+'</li>').join('');
+      const links = [[tool.help,'查看介绍'],[tool.download,'下载安装'],[tool.tool && pageHref(tool.tool),'打开工具'],[tool.skillDownload,'获取技能'],[tool.repo,'获取源码'],[tool.guide,'部署指南'],[tool.skill,'查看技能']];
+      dialog.querySelector('nav').innerHTML=links.filter(([url])=>url).map(([url,label])=>'<a href="'+escapeHtml(url)+'"'+(/^https:/.test(url)?' target="_blank" rel="noopener noreferrer"':'')+'>'+label+'</a>').join('')
+        + (tool.key==='reports'?'<button type="button" data-open-report-download>下载便携版</button>':'');
+      dialog.showModal();
     });
-    let info = localFallbackData.reports;
-    if (location.protocol !== 'file:') {
-      try { info = await window.ReportCatalogue.manifest(); } catch (_) { /* Use the embedded home-page fallback. */ }
-    }
-    const summary = document.querySelector('[data-report-summary]');
-    if (summary) summary.textContent = info.companyCount.toLocaleString('zh-CN') + ' 家企业 · ' + info.reportCount.toLocaleString('zh-CN') + ' 份报告';
-    const industries = [...new Map(info.industryOptions.filter(i => i[1]).map(i => [i[0] + '|1|' + i[1], i])).entries()].sort((a,b) => a[1][0].localeCompare(b[1][0], 'zh') || a[1][1].localeCompare(b[1][1], 'zh'));
-    for (const [key, ind] of industries) {
-      const option = document.createElement('option');option.value = key;option.textContent = ind[1] + ' · ' + (ind[0] === '申万' ? 'A股' : '港股');form.elements.industry.appendChild(option);
-    }
+    dialog.querySelector('button[aria-label]').addEventListener('click',()=>dialog.close());
   }
 
   function render(publicData) {
-    const root = document.getElementById('community-page');
-    if (!root) return;
-    const observations = publicObservations(publicData);
-    const recentObservations = observations.slice(0, 3);
-    const insights = publicInsights(publicData);
-    const recentInsights = insights.slice(0, 3);
-    root.innerHTML = '<div class="co-home">'
+    const root=document.getElementById('community-page');
+    if(!root)return;
+    const methods=standards.map(item=>({title:item.title,category:item.type,source:'知识学堂',summary:item.summary||item.detail,icon:'methods',url:pageHref('standard.html',{id:item.id})}));
+    const updates=publicObservations(publicData).filter(item=>item.id).slice(0,6).map(item=>({title:item.title,summary:item.summary||item.content?.find(b=>b.type==='lead')?.text||'',category:item.category||'资讯',source:cardPublisher(item),date:item.date,icon:'news',url:pageHref('observation.html',{id:item.id})}));
+    const research=publicInsights(publicData).slice(0,3).map(item=>({title:item.title,summary:item.summary||'',category:'研究洞察',source:cardPublisher(item),date:item.date,icon:'methods',url:item.url,external:true}));
+    const news=[...updates,...research].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+    const tools=projectTools.map(t=>({title:t.title,category:t.key==='research'?'专业技能':'项目工具',source:t.status,summary:t.description,icon:t.key==='research'?'methods':'map',toolKey:t.key}));
+    const articles=window.AIPracticeData.articles;
+    const featured=['esg-research','prompt','feishu-setup','codex','ima','context'];
+    const learning=featured.map(id=>articles.find(a=>a.id===id)).filter(Boolean).map(a=>({title:a.title,summary:a.summary,category:a.kind,source:window.AIPracticeData.categories.find(c=>c.id===a.category)?.name,icon:'ai',url:pageHref('ai.html',{id:a.id})}));
+    root.innerHTML='<div class="co-home">'
       + `<header class="halo-bar"><div class="halo-nav">
-          <a class="halo-brand" href="#community-page" aria-label="Halo ESG 社区">Hal<img class="halo-o" src="assets/halo-ring.svg" alt=""> ESG 社区</a>
-          <nav aria-label="社区导航">
-            <a href="#co-knowledge">方法与资讯</a>
-            <button type="button" data-open-account hidden>登录 / 注册</button>
-            <a href="${pageHref('profile.html')}">关于 Xiao〇</a>
-            <a class="halo-to-work" href="https://707292385-byte.github.io/aiesg-workbench-downloads/" target="_blank" rel="noopener">HaloWork 工作台 ↗</a>
-          </nav>
-        </div></header>
-        <section class="halo-hero" aria-labelledby="halo-community-title">
-          <div class="halo-lead">
-            <h1 id="halo-community-title" aria-label="Halo ESG 社区">Hal<img class="halo-o" src="assets/halo-ring.svg" alt=""> ESG 社区</h1>
-            <p>查阅企业报告，研究披露与评级方法，<br>交流 AI 在 ESG 工作中的实际用法。</p>
-          </div>
-        </section>`
-      + reportEntry()
-      + '<section class="co-section" id="co-knowledge">' + sectionHead('方法与资讯')
-      + '<div class="reading-grid">'
-      + readingColumn('方法与知识', 'index.html', standards.slice(0, 3).map(item => readingEntry(item.title, pageHref('standard.html', { id: item.id }), item.type)).join(''))
-      + readingColumn('资讯动态', 'observations.html', recentObservations.map(item => readingEntry(item.title, item.id ? pageHref('observation.html', { id: item.id }) : '', cardPublisher(item), item.date)).join('') || emptyState('暂无资讯'))
-      + readingColumn('研究洞察', 'insights.html', recentInsights.map(item => readingEntry(item.title, item.url, cardPublisher(item), item.date, true)).join('') || emptyState('暂无研究报告'))
-      + '</div></section>'
-      + '<section class="co-section" id="co-ai">' + sectionHead('AI 入门与实践')
-      + `<div class="learning-shelf">
-          <article class="learning-feature">
-            <a class="learning-category" href="${pageHref('ai.html',{category:'practice'})}">实操经验 <span aria-hidden="true">→</span></a>
-            <h3><a href="${pageHref('ai.html',{series:'feishu-practice'})}">用飞书做调研<br>从问卷到数据看板</a></h3>
-            <ul class="learning-steps">${[
-              ['feishu-setup','连接飞书'],['feishu-plan','排期与出题'],
-              ['feishu-form','发放与回收'],['feishu-report','读数与出图']
-            ].map(([id,title]) => '<li><a href="'+pageHref('ai.html',{id})+'">'+title+' <span aria-hidden="true">↗</span></a></li>').join('')}</ul>
-          </article>
-          <article class="learning-index">
-            <h3><a href="${pageHref('ai.html',{category:'tools'})}">工具介绍 <span aria-hidden="true">→</span></a></h3>
-            <ul><li><a href="${pageHref('ai.html',{id:'codex'})}">用 Codex 处理项目文件</a></li>
-                <li><a href="${pageHref('ai.html',{id:'mineru'})}">用 MinerU 解析复杂文档</a></li></ul>
-          </article>
-          <article class="learning-index">
-            <h3><a href="${pageHref('ai.html',{category:'basics'})}">基础知识 <span aria-hidden="true">→</span></a></h3>
-            <ul><li><a href="${pageHref('ai.html',{id:'prompt'})}">提示词该怎样交代任务？</a></li>
-                <li><a href="${pageHref('ai.html',{id:'context'})}">AI 的回答用到了哪些上下文？</a></li></ul>
-          </article>
-        </div><a class="learning-all" href="${pageHref('ai.html')}">查看全部文章 →</a></section>`
-      + '<section class="co-section" id="co-projects">' + sectionHead('项目与工具') + renderProjects() + '</section>'
-
+        <h1><a class="halo-brand" href="#community-page" aria-label="Halo ESG 社区">Hal<img class="halo-o" src="assets/halo-ring.svg" alt=""> ESG 社区</a></h1>
+        <nav aria-label="社区导航"><a id="co-reports" href="${reportPageHref()}">报告查询</a>
+          <button type="button" data-open-account hidden>登录 / 注册</button>
+          <a href="${pageHref('profile.html')}">关于 Xiao〇</a><a class="halo-to-work" href="https://707292385-byte.github.io/aiesg-workbench-downloads/" target="_blank" rel="noopener">HaloWork 工作台 ↗</a></nav>
+        </div></header>`
+      + librarySection('co-knowledge','方法与知识','查阅评级方法与披露规则，了解指标、评分依据和适用范围。',methods,[['全部知识','index.html']])
+      + librarySection('co-news','资讯与动态','跟进行业政策、标准更新和机构研究，点开摘要查阅详情。',news,[['全部资讯','observations.html'],['研究洞察','insights.html']])
+      + librarySection('co-projects','方法与工具','查找项目管理、议题评估、企业调研和报告下载工具。',tools)
+      + librarySection('co-ai','AI 入门与实践','从提示词和工具使用，到问卷回收、资料整理与 ESG 调研。',learning,[['全部文章','ai.html']])
+      + '<dialog id="library-tool" aria-labelledby="library-tool-name"><button type="button" aria-label="关闭工具详情">×</button><h2 id="library-tool-name"></h2><p></p><ul></ul><nav aria-label="使用工具"></nav></dialog>'
       + '<dialog class="co-support-dialog" id="co-support-dialog"><h3>打赏支持Xiao〇社区</h3><p>如果这个社区对您有价值，不妨打赏支持一下我吧，<br>我将专注于持续优化产品体验。</p><div class="co-support-qr"><img src="assets/community/qr-support-wechat.jpg" alt="微信收款码"></div><button type="button" data-close-support>关闭</button></dialog>'
       + renderContactDialog()
       + '<dialog id="co-info-dialog" class="co-join-dialog co-info-dialog" aria-labelledby="co-info-title"><div class="co-join-head"><h3 id="co-info-title"></h3><button type="button" data-close-community-info aria-label="关闭说明" autofocus>×</button></div><div class="co-info-body" id="co-info-body"></div></dialog>'
@@ -820,10 +713,8 @@
     const isCommunityHome = Boolean(document.getElementById('community-page'));
     if (isCommunityHome) {
       render(data);
-      initializeHomeMotion();
-      initializeProjectCarousel();
+      bindLibrary(document.getElementById('community-page'));
       void window.CommunityAccount?.mount();
-      void initializeReportEntry();
       document.querySelector('[data-community-form-frame]')?.addEventListener('load', () => {
         document.querySelector('[data-form-loading]')?.classList.add('loaded');
       });
