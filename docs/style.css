@@ -195,3 +195,18 @@ body{color:#161919}.header,.hero{color:#122924}
 .kinetic-mark.expanded .mark-right {transform:translateX(21px)}
 .kinetic-mark .work-glyph {transform-origin:201px 65px;transform:scale(.76);transition:transform .28s ease,opacity .18s ease}
 .kinetic-mark .work-glyph.active {transform:scale(1)}
+
+.mark-bubble {opacity:0;transform-origin:201px 67px;pointer-events:none}
+.bubble-eyes {transform-origin:201px 66.5px}
+@media(prefers-reduced-motion:no-preference){
+  .mark-frame[data-glyph="ring"].active + .mark-bubble {animation:mark-bubble-hello 2s .32s both}
+  .mark-frame[data-glyph="ring"].active + .mark-bubble .bubble-eyes {animation:mark-double-blink 2s .32s both}
+  @keyframes mark-bubble-hello {
+    0%,100% {opacity:0;transform:scale(.8)}
+    13%,82% {opacity:1;transform:scale(1)}
+  }
+  @keyframes mark-double-blink {
+    0%,24%,41%,53%,70%,100% {transform:scaleY(1)}
+    31%,61% {transform:scaleY(.1)}
+  }
+}
