@@ -189,12 +189,6 @@ body{color:#161919}.header,.hero{color:#122924}
 
 .kinetic-mark .mark-frame {opacity:0;transition:opacity .14s ease}
 .kinetic-mark .mark-frame.active {opacity:1}
-.kinetic-mark .mark-eyes {transform-box:fill-box;transform-origin:center}
-@media(prefers-reduced-motion:no-preference){
-  .kinetic-mark [data-glyph="ring"].active .mark-eyes {animation:hero-blink 1.9s ease both}
-  @keyframes hero-blink {0%,29%,43%,57%,72%,100%{transform:scaleY(1)}36%,65%{transform:scaleY(.09)}}
-}
-
 .kinetic-mark {overflow:visible}
 .kinetic-mark .mark-left,.kinetic-mark .mark-right {transition:transform .32s cubic-bezier(.25,.72,.3,1)}
 .kinetic-mark.expanded .mark-left {transform:translateX(-21px)}

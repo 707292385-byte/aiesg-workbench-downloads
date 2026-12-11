@@ -60,17 +60,17 @@ const wordmark = document.querySelector('.kinetic-mark')
 const glyphs = [...wordmark.querySelectorAll('.mark-frame')]
 let markVisible = false
 let markTimer
+let markIndex = 0
 function runWordmark() {
   clearTimeout(markTimer)
-  function show(index) {
-    wordmark.classList.toggle('expanded', glyphs[index].classList.contains('work-glyph'))
-    glyphs.forEach((glyph, i) => glyph.classList.toggle('active', i === index))
-    if (markVisible && !document.hidden && !reduced.matches) {
-      const duration = index === 0 ? 1300 : index === glyphs.length - 1 ? 2300 : 680
-      markTimer = setTimeout(() => show((index + 1) % glyphs.length), duration)
-    }
-  }
-  show(reduced.matches ? glyphs.length - 1 : 0)
+  if (reduced.matches) markIndex = glyphs.length - 1
+  wordmark.classList.toggle('expanded', glyphs[markIndex].classList.contains('work-glyph'))
+  glyphs.forEach((glyph, i) => glyph.classList.toggle('active', i === markIndex))
+  if (markIndex === glyphs.length - 1 || !markVisible || document.hidden) return
+  markTimer = setTimeout(() => {
+    markIndex++
+    runWordmark()
+  }, markIndex === 0 ? 1300 : 680)
 }
 new IntersectionObserver(([entry]) => {
   markVisible = entry.isIntersecting
