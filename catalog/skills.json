@@ -111,7 +111,7 @@
       "url": "https://skillhub.cn/skills/@user_be05026d/esg-customer-intake",
       "name": "新建客户",
       "category": "客户管理",
-      "summary": "输入企业名称，搜索并核实企业资料、申万行业和客户属性，核对后建档。"
+      "summary": "输入企业名称，查工商全称、简称、官网、主营业务、注册地址、申万一二级行业及上市、发债、国资属性，附公开来源。"
     },
     {
       "id": "esg-project-intake",
