@@ -112,10 +112,13 @@
   });
   // The bottom and top edges have equal lengths on this symmetric track.
   const bottomMiddle = length / 2 + (1082 - 564);
+  const hopsPerMove = 3;
+  const hopHeight = 12;
+  const hopTravel = hopsPerMove * 490;
   const stations = [
-    { at: 564 - 46, text: 'Hello，我是HaloWork小助手', style: 'greeting', hold: 2800, travel: 850, hop: true },
+    { at: 564 - 46, text: 'Hello，我是HaloWork小助手', style: 'greeting', hold: 2800, travel: hopTravel, hop: true },
     ...stops.map((at, i) => ({ at, text: actions[i], card: i, hold: 4200,
-      travel: i === 3 ? 2100 : 760, hop: i < 3 })),
+      travel: i === 3 ? 2100 : hopTravel, hop: i < 3 })),
     { at: bottomMiddle, text: '下次工作时，我可以继续引用已积累的资料', style: 'return', hold: 3200, travel: 2400 },
     { at: stops[0], hold: 600, travel: 0 }
   ];
@@ -154,7 +157,12 @@
         const ease = progress * progress * (3 - 2 * progress);
         if (greeting) size -= .7 * ease;
         const landingY = outsideTrack(next).y;
-        point = { x: point.x + (next - station.at) * ease, y: point.y + (landingY - point.y) * ease - 40 * Math.sin(Math.PI * progress) };
+        const hopPhase = (progress * hopsPerMove) % 1;
+        const lift = 4 * hopHeight * hopPhase * (1 - hopPhase);
+        point = {
+          x: point.x + (next - station.at) * progress,
+          y: point.y + (landingY - point.y) * ease - lift
+        };
       } else {
         const distance = (length + next - station.at) % length;
         point = outsideTrack((station.at + distance * progress) % length);
