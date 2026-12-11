@@ -178,7 +178,7 @@ body{color:#161919}.header,.hero{color:#122924}
 
 .hero-logo-ring{display:inline-block;width:.62em;height:.62em;vertical-align:-.052em;margin:0 -.014em 0 .008em}
 .ecosystem-view{container-type:inline-size}
-.ecosystem-frame{display:block;width:100%;height:clamp(420px,40cqw,480px);border:0;background:white}
+.ecosystem-frame{display:block;width:100%;height:clamp(482px,46.2cqw,554px);border:0;background:white}
 
 .brand-wordmark{display:block;width:126px;height:auto}
 .hero h1{padding:0;line-height:1}
