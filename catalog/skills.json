@@ -105,6 +105,20 @@
       "category": "ESG研究",
       "summary": "逐章复核适用披露、证据和数字，在客户指定的 Word 原句添加批注或原生修订。",
       "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/9c63c3e8fb024f65b0e590f0da82496e.png"
+    },
+    {
+      "id": "esg-customer-intake",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-customer-intake",
+      "name": "新建客户",
+      "category": "客户管理",
+      "summary": "输入企业名称，搜索并核实企业资料、申万行业和客户属性，核对后建档。"
+    },
+    {
+      "id": "esg-project-intake",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-project-intake",
+      "name": "新建项目",
+      "category": "项目管理",
+      "summary": "按项目名称匹配客户与内置阶段，核对项目资料后创建项目。"
     }
   ]
 }
