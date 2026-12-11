@@ -63,6 +63,7 @@ let markTimer
 function runWordmark() {
   clearTimeout(markTimer)
   function show(index) {
+    wordmark.classList.toggle('expanded', glyphs[index].classList.contains('work-glyph'))
     glyphs.forEach((glyph, i) => glyph.classList.toggle('active', i === index))
     if (markVisible && !document.hidden && !reduced.matches) {
       const duration = index === 0 ? 1300 : index === glyphs.length - 1 ? 2300 : 680
