@@ -7,7 +7,7 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #eef1ef; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; color: #16201d; -webkit-font-smoothing: antialiased; }
-  .canvas { width: 1200px; margin: 24px auto; background: #fff; border: 1px solid #e3e8e5; border-radius: 14px; padding: 24px 36px 26px; }
+  .canvas { width: 1200px; margin: 24px auto; background: #fff; border: 0; padding: 24px 36px 26px; }
 
   .stage { position: relative; height: 428px; }
 
@@ -34,7 +34,7 @@
   .runner { width: 38px; height: 38px; display: grid; place-items: center; transform: translate(-50%,-50%); border-radius: 50%; background: white; }
   .runner img { width: 42px; height: 42px; position: absolute; }
   .bubble { transform: translate(-50%,-100%); width: max-content; max-width: 320px; padding: 8px 14px; text-align: center; background: #215b52; border-radius: 10px; color: white; font-size: 13px; line-height: 1.6; pointer-events: none; }
-  .bubble span { white-space: pre-line; }
+  .bubble span { display: block; white-space: pre-line; }
   .bubble::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; transform: translateX(-50%) rotate(45deg); background: inherit; }
   .bubble.greeting { transform: translate(-18px,-100%); }
   .bubble.greeting::after { left: 18px; }
@@ -159,6 +159,15 @@
     if (!inView) return;
     draw(0);
     if (document.hidden || motion.matches) return;
+    runner.querySelector('img').animate([
+      { transform: 'translateY(0) rotate(0)' },
+      { transform: 'translateY(-8px) rotate(-12deg)', offset: .28 },
+      { transform: 'translateY(-3px) rotate(10deg)', offset: .55 },
+      { transform: 'translateY(-5px) rotate(-6deg)', offset: .75 },
+      { transform: 'translateY(0) rotate(0)' }
+    ], { duration: 850, easing: 'ease-in-out' });
+    bubble.animate([{ opacity: 0, scale: '.84' }, { opacity: 1, scale: '1' }], { duration: 350, easing: 'ease-out' });
+    label.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], { duration: 780, easing: 'steps(15,end)' });
     const startTime = performance.now();
     function tick(now) {
       draw((now - startTime) * 1.1);
@@ -169,10 +178,11 @@
   document.addEventListener('visibilitychange', start);
   motion.addEventListener('change', start);
   new IntersectionObserver(([entry]) => {
-    if (inView === entry.isIntersecting) return;
-    inView = entry.isIntersecting;
+    const visible = entry.isIntersecting && entry.intersectionRatio >= .30;
+    if (inView === visible) return;
+    inView = visible;
     start();
-  }).observe(document.documentElement);
+  }, { threshold: [0, .30] }).observe(document.documentElement);
 </script>
 </body>
 </html>

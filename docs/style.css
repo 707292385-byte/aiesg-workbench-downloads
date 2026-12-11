@@ -186,3 +186,11 @@ body{color:#161919}.header,.hero{color:#122924}
 .footer-brand img{display:block;width:150px;height:auto}
 .footer-signature img{display:block;width:clamp(230px,42vw,520px);height:auto;margin-top:12px;opacity:.28}
 @media(max-width:560px){.site-nav{flex-wrap:wrap;align-content:center;gap:8px}.header{height:94px}.site-nav .brand{margin-inline:auto}.site-nav .nav-links{width:100%;justify-content:center}.brand-wordmark{width:112px}}
+
+.kinetic-mark .mark-frame {opacity:0;transition:opacity .14s ease}
+.kinetic-mark .mark-frame.active {opacity:1}
+.kinetic-mark .mark-eyes {transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+  .kinetic-mark [data-glyph="ring"].active .mark-eyes {animation:hero-blink 1.9s ease both}
+  @keyframes hero-blink {0%,29%,43%,57%,72%,100%{transform:scaleY(1)}36%,65%{transform:scaleY(.09)}}
+}

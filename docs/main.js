@@ -55,3 +55,25 @@ trialDialog.addEventListener('click', event => {
   const box = trialDialog.getBoundingClientRect()
   if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) trialDialog.close()
 })
+
+const wordmark = document.querySelector('.kinetic-mark')
+const glyphs = [...wordmark.querySelectorAll('.mark-frame')]
+let markVisible = false
+let markTimer
+function runWordmark() {
+  clearTimeout(markTimer)
+  function show(index) {
+    glyphs.forEach((glyph, i) => glyph.classList.toggle('active', i === index))
+    if (markVisible && !document.hidden && !reduced.matches) {
+      const duration = index === 0 ? 1300 : index === glyphs.length - 1 ? 2300 : 680
+      markTimer = setTimeout(() => show((index + 1) % glyphs.length), duration)
+    }
+  }
+  show(reduced.matches ? glyphs.length - 1 : 0)
+}
+new IntersectionObserver(([entry]) => {
+  markVisible = entry.isIntersecting
+  runWordmark()
+}).observe(wordmark)
+document.addEventListener('visibilitychange', runWordmark)
+reduced.addEventListener('change', runWordmark)
