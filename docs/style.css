@@ -211,10 +211,10 @@ body{color:#161919}.header,.hero{color:#122924}
   }
 }
 
-.hero .ambient {background:radial-gradient(ellipse at 8% 69%,#d8ede544,transparent 36%),radial-gradient(ellipse at 97% 56%,#dfebf066,transparent 35%)}
-.hero-ribbons {position:absolute;inset:0 0 auto;width:100%;height:clamp(480px,43vw,700px);opacity:.86}
-.silk-light {animation:silk-glide 7s cubic-bezier(.45,0,.55,1) infinite}
-.blue-light {animation-direction:reverse;animation-delay:-3.8s;animation-duration:8.5s}
-@keyframes silk-glide {0%{transform:translateX(0)}100%{transform:translateX(690px)}}
-@media(max-width:650px){.hero-ribbons{width:112%;left:-6%;top:21px;height:400px;opacity:.70}}
-@media(prefers-reduced-motion:reduce){.silk-light{display:none}}
+.hero {background:linear-gradient(180deg,#fbfdfb,#f7fbf9 60%,#f7faf8)}
+.hero .ambient {background:none}
+.hero-etch {position:absolute;top:0;left:0;width:100%;height:clamp(425px,44vw,610px)}
+.etch-lines {animation:etch-breathe 8s ease-in-out infinite alternate}
+@keyframes etch-breathe {from{opacity:.58}to{opacity:.96}}
+@media(max-width:650px){.hero-etch{top:38px;height:340px}}
+@media(prefers-reduced-motion:reduce){.etch-lines{animation:none}}
