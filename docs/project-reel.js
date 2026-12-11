@@ -5,8 +5,9 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let visible = false
   let pointerDown = false
-  let timer
-  let settled
+  let frame
+  let resumeTimer
+  let gestureUntil = 0
 
   // Keep a complete sequence on either side for swipes across the last card.
   function copy(card) {
@@ -29,29 +30,37 @@
     rail.scrollTo({left:start() + index * step(), behavior:animate && !reduced.matches ? 'smooth' : 'instant'})
   }
   function schedule() {
-    clearTimeout(timer)
-    if (visible && !pointerDown && !document.hidden && !reduced.matches &&
-        !rail.matches(':focus-within') && !document.querySelector('dialog[open]')) {
-      timer = setTimeout(() => show(restingIndex() + 1, true), 3200)
+    cancelAnimationFrame(frame)
+    if (!visible || pointerDown || document.hidden || reduced.matches ||
+        rail.matches(':focus-within') || document.querySelector('dialog[open]') || performance.now() < gestureUntil) return
+    let last = performance.now()
+    const width = step()
+    const span = start()
+    let position = rail.scrollLeft
+    function advance(now) {
+      position += width * Math.min(Math.max(now - last, 0), 80) / 3200
+      last = now
+      if (position >= span * 2) position -= span
+      if (position < span) position += span
+      rail.scrollLeft = position
+      frame = requestAnimationFrame(advance)
     }
+    frame = requestAnimationFrame(advance)
   }
-  function onRest() {
-    if (pointerDown) return
-    const index = restingIndex()
-    if (index < 0 || index >= cards.length) show((index % cards.length + cards.length) % cards.length, false)
-    schedule()
+  function deferUntilSettled() {
+    cancelAnimationFrame(frame)
+    clearTimeout(resumeTimer)
+    gestureUntil = performance.now() + 700
+    resumeTimer = setTimeout(schedule, 720)
   }
   show(0, false)
-  rail.addEventListener('scroll', () => {
-    clearTimeout(timer)
-    clearTimeout(settled)
-    settled = setTimeout(onRest, 180)
-  }, {passive:true})
+  new ResizeObserver(schedule).observe(rail)
+  rail.addEventListener('wheel', deferUntilSettled, {passive:true})
   rail.addEventListener('pointerdown', () => { pointerDown = true; schedule() })
   function release() {
     if (!pointerDown) return
     pointerDown = false
-    schedule()
+    deferUntilSettled()
   }
   window.addEventListener('pointerup', release)
   window.addEventListener('pointercancel', release)

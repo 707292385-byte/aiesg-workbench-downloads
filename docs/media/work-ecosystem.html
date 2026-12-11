@@ -161,7 +161,7 @@
     if (document.hidden || motion.matches) return;
     const startTime = performance.now();
     function tick(now) {
-      draw(now - startTime);
+      draw((now - startTime) * 1.1);
       frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
