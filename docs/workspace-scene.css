@@ -50,3 +50,5 @@
   .workspace-scene .workspace-home {visibility:visible;opacity:1;transform:translate(-50%,-50%)}
   .workspace-scene .scene-cursor {display:none}
 }
+
+.closing-trial.action {display:flex;width:max-content;min-height:44px;margin:20px auto 0;border:0}
