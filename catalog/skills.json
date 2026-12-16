@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "skills": [
     {
-      "id": "esg-project-plan",
-      "iconEmoji": "🗓️",
-      "url": "https://skillhub.cn/skills/@user_be05026d/esg-project-plan",
-      "name": "项目阶段计划编排",
+      "id": "esg-project-intake",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-project-intake",
+      "name": "项目建档与计划编排",
       "category": "项目管理",
-      "summary": "在工作台对话中编排项目阶段、并行任务和交付节点，核对调整影响，确认后导入项目计划。"
+      "summary": "自动识别项目类型，按合同或需求建档。需要排期时，按同一类型编制阶段、任务和交付计划。",
+      "iconEmoji": "🗓️"
     },
     {
       "id": "esg-task-assistant",
@@ -112,13 +112,6 @@
       "name": "新建客户",
       "category": "客户管理",
       "summary": "输入企业名称，查工商全称、简称、官网、主营业务、注册地址、申万一二级行业及上市、发债、国资属性，附公开来源。"
-    },
-    {
-      "id": "esg-project-intake",
-      "url": "https://skillhub.cn/skills/@user_be05026d/esg-project-intake",
-      "name": "新建项目",
-      "category": "项目管理",
-      "summary": "按项目名称和委托资料整理客户、服务范围、交付物与起止日期，匹配报告编制或委托评级阶段，核对后建档。"
     }
   ]
 }
