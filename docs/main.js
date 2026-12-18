@@ -78,3 +78,31 @@ new IntersectionObserver(([entry]) => {
 }).observe(wordmark)
 document.addEventListener('visibilitychange', runWordmark)
 reduced.addEventListener('change', runWordmark)
+
+const film = document.querySelector('#intro-film video')
+if (film) {
+  const cover = document.querySelector('#intro-film .film-cover')
+  const fallback = document.querySelector('#intro-film a')
+  const showPlayer = () => {
+    cover.hidden = true
+    film.controls = true
+  }
+  const showFallback = () => {
+    showPlayer()
+    fallback.hidden = false
+  }
+  film.addEventListener('error', showFallback)
+  if (film.error) {
+    showFallback()
+  } else if (film.paused && !film.currentTime) {
+    film.controls = false
+    cover.hidden = false
+    cover.addEventListener('click', () => {
+      showPlayer()
+      film.focus({ preventScroll: true })
+      film.play().catch(() => {
+        if (film.error) showFallback()
+      })
+    })
+  }
+}
