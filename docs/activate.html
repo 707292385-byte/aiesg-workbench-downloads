@@ -2,26 +2,20 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://fresh-cricket-d0gphzhfi8930f124-1508051107.ap-shanghai.app.tcloudbase.com; base-uri 'none'; form-action 'none'">
-  <title>激活内测账号 · HaloWork</title>
-  <link rel="stylesheet" href="trial.css?v=1">
-  <script defer src="trial.js?v=1"></script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>前往腾讯云激活 · HaloWork</title>
+  <link rel="stylesheet" href="trial.css?v=2">
+  <script defer src="activation-redirect.js"></script>
 </head>
 <body class="activation">
 <main>
   <img src="media/halowork-wordmark-dark.png" width="145" alt="HaloWork">
   <h1>激活内测账号</h1>
-  <form id="activate" class="trial-form" method="post" action="https://fresh-cricket-d0gphzhfi8930f124-1508051107.ap-shanghai.app.tcloudbase.com/halowork-trial">
-    <label>设置登录密码<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="32" required></label>
-    <small>8–32 位，以字母或数字开头，包含大写字母、小写字母、数字、符号中的至少三类。</small>
-    <label>确认密码<input name="confirm" type="password" autocomplete="new-password" maxlength="32" required></label>
-    <div role="alert"></div>
-    <button type="submit" disabled>设置密码并激活</button>
-  </form>
-  <div class="trial-done" hidden role="status"><p>登录账号　<strong></strong></p><p>请打开 HaloWork 内测版，使用此账号和新密码登录。</p></div>
-  <a href="./">返回 HaloWork 首页</a>
+  <p id="help">请在腾讯云激活页设置登录密码。如需激活码，可粘贴邀请邮件里的完整链接。</p>
+  <button type="button" hidden>复制激活码并前往腾讯云</button>
+  <a href="https://fresh-cricket-d0gphzhfi8930f124-1508051107.tcloudbaseapp.com/halowork-activate/index.html">前往腾讯云激活页</a>
 </main>
 </body></html>
