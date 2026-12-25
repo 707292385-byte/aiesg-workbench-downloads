@@ -3,115 +3,115 @@
   "skills": [
     {
       "id": "esg-project-intake",
-      "url": "https://skillhub.cn/skills/@user_be05026d/esg-project-intake",
       "name": "项目建档与计划编排",
-      "category": "项目管理",
       "summary": "自动识别项目类型，按合同或需求建档。需要排期时，按同一类型编制阶段、任务和交付计划。",
+      "category": "项目管理",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-project-intake",
       "iconEmoji": "🗓️"
     },
     {
       "id": "esg-task-assistant",
-      "iconEmoji": "☑️",
-      "url": "https://skillhub.cn/skills/@user_be05026d/esg-task-assistant",
       "name": "待办任务管理",
+      "summary": "在工作台对话中查询、创建和更新项目或个人待办，按任务归属、约定时间和实际完成情况整理记录。",
       "category": "任务管理",
-      "summary": "在工作台对话中查询、创建和更新项目或个人待办，按任务归属、约定时间和实际完成情况整理记录。"
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-task-assistant",
+      "iconEmoji": "☑️"
     },
     {
       "id": "esg-data-collection",
-      "url": "https://skillhub.cn/skills/@user_89306994/esg-data-collection",
       "name": "企业ESG数据收集",
-      "category": "商业运营",
       "summary": "ESG数据收集全流程助手。依据\"ESG数据收集五步法\"，支持数据清单梳理、收集模板设计、流程标准化、执行跟进与数据归档管理。当用户提到ESG数据收集、ESG报告数据整理、指标填报、部门数据汇总、ESG数据库建设、ESG数据质量管控时激活。",
+      "category": "商业运营",
+      "url": "https://skillhub.cn/skills/@user_89306994/esg-data-collection",
       "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/60484da4-21ca-4044-b2ff-2b3a1ddcd63f.png"
     },
     {
       "id": "msci-esg-rating-skill",
-      "url": "https://skillhub.cn/skills/@user_ba65fdaa/msci-esg-rating-skill",
       "name": "MSCI ESG 评级诊断",
-      "category": "ESG研究",
       "summary": "根据企业所属行业和公开披露资料，识别 MSCI ESG 关键议题的管理差距，给出改进建议。",
+      "category": "ESG研究",
+      "url": "https://skillhub.cn/skills/@user_ba65fdaa/msci-esg-rating-skill",
       "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png"
     },
     {
       "id": "daily-learning",
-      "url": "https://skillhub.cn/skills/@user_be05026d/daily-learning",
       "name": "每日积累",
-      "category": "知识与学习",
       "summary": "围绕关注方向，每天整理一个有来源的知识点，配上简明解释与应用示例。",
-      "iconEmoji": "📖",
-      "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/e185d0291fb540f4b4f22d844b05dd90.png"
+      "category": "知识与学习",
+      "url": "https://skillhub.cn/skills/@user_be05026d/daily-learning",
+      "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/e185d0291fb540f4b4f22d844b05dd90.png",
+      "iconEmoji": "📖"
     },
     {
       "id": "esg-company-news",
-      "url": "https://skillhub.cn/skills/@user_be05026d/esg-company-news",
       "name": "企业 ESG 资讯检索",
-      "category": "ESG研究",
       "summary": "输入客户名称，核验上市与发债身份，依次检索官方披露、公众号及网站资讯；分类去重，整理摘要、详细内容、原文链接和客户页面兼容字段。",
+      "category": "ESG研究",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-company-news",
       "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/102733d3746842c6ab4005bce0367f44.png"
     },
     {
       "id": "esg-company-research",
-      "url": "https://skillhub.cn/skills/@user_be05026d/esg-company-research",
       "name": "客户 ESG 调研",
-      "category": "ESG研究",
       "summary": "输入公司名称或证券代码，整理 ESG 披露、评级、绩效与风险，交付调研报告、来源清单和近三年报告原件。",
+      "category": "ESG研究",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-company-research",
       "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/7b19e828e00f44a5b5924dc54ffa5a74.png"
     },
     {
       "id": "double-materiality-assessment",
-      "url": "https://skillhub.cn/skills/@user_be05026d/double-materiality-assessment",
       "name": "双重重要性分析",
-      "category": "ESG研究",
       "summary": "从 ESG 议题筛选、一份涵盖影响与财务重要性的问卷到计分审核，生成双重重要性矩阵、议题得分 Excel 和审核记录。",
+      "category": "ESG研究",
+      "url": "https://skillhub.cn/skills/@user_be05026d/double-materiality-assessment",
       "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/14f741aa20104154a4247dbdc693f35b.png"
     },
     {
       "id": "esg-report-expert",
-      "url": "https://skillhub.cn/skills/@user_be05026d/esg-report-expert",
       "name": "ESG报告编制专家",
-      "category": "专家",
       "summary": "统筹年度报告的议题评估、大纲、收资、写稿和 Word 校核，可从已有成果接续。",
+      "category": "专家",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-report-expert",
       "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/03554d6d121b4c00944d13ee4e900e3c.png"
     },
     {
       "id": "esg-report-outline",
-      "url": "https://skillhub.cn/skills/@user_be05026d/esg-report-outline",
       "name": "ESG报告大纲编制",
-      "category": "ESG研究",
       "summary": "将评估结论和适用披露项编排成可编辑、可追溯的报告目录。",
+      "category": "ESG研究",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-report-outline",
       "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/e4b7d4c6d77e4e97b61e418fa452e0d0.png"
     },
     {
       "id": "esg-report-collection",
-      "url": "https://skillhub.cn/skills/@user_be05026d/esg-report-collection",
       "name": "ESG报告资料清单与回收",
-      "category": "ESG研究",
       "summary": "维护一份收资总表，按部门生成定性 Word 和定量 Excel，汇总回件及缺项。",
+      "category": "ESG研究",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-report-collection",
       "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/770099a50a4f424e9038d23bd989377d.png"
     },
     {
       "id": "esg-report-writing",
-      "url": "https://skillhub.cn/skills/@user_be05026d/esg-report-writing",
       "name": "ESG报告撰写",
+      "summary": "按大纲和收集的资料起草报告，核对来源与缺项，支持 AI 改稿。",
       "category": "ESG研究",
-      "summary": "依据确认大纲和已核回件逐章撰写、编辑并交付可审阅的 Word 初稿。",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-report-writing",
       "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/e4ffbfc20b9e4a589c2d9add4c21321e.png"
     },
     {
       "id": "esg-report-review",
-      "url": "https://skillhub.cn/skills/@user_be05026d/esg-report-review",
       "name": "ESG报告校核",
-      "category": "ESG研究",
       "summary": "逐章复核适用披露、证据和数字，在客户指定的 Word 原句添加批注或原生修订。",
+      "category": "ESG研究",
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-report-review",
       "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/861949/9c63c3e8fb024f65b0e590f0da82496e.png"
     },
     {
       "id": "esg-customer-intake",
-      "url": "https://skillhub.cn/skills/@user_be05026d/esg-customer-intake",
       "name": "新建客户",
+      "summary": "输入企业名称，查工商全称、简称、官网、主营业务、注册地址、申万一二级行业及上市、发债、国资属性，附公开来源。",
       "category": "客户管理",
-      "summary": "输入企业名称，查工商全称、简称、官网、主营业务、注册地址、申万一二级行业及上市、发债、国资属性，附公开来源。"
+      "url": "https://skillhub.cn/skills/@user_be05026d/esg-customer-intake"
     }
   ]
 }
