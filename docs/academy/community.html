@@ -9,13 +9,14 @@
   <link rel="icon" href="assets/halo-ring.svg">
   <link rel="stylesheet" href="assets/report-download.css?v=20261027-tool-depth-v6">
   <link rel="stylesheet" href="assets/community-account.css?v=20261027-account-v1">
-  <link rel="stylesheet" href="assets/community-home.css?v=20261225-six">
+  <link rel="stylesheet" href="assets/community-home.css?v=20261225-actions">
+<link rel="stylesheet" href="assets/community-actions.css?v=20261225-actions">
   <script src="assets/report-download.js?v=20261027-01" defer></script>
   <script src="assets/community-account.js?v=20261027-account-v1" defer></script>
   <script src="assets/ai-practice-data.js?v=20261029-prompt-anon" defer></script>
-  <script src="assets/community-showcase.js?v=20261225-six" defer></script>
-  <script src="assets/community-home.js?v=20261225-six" defer></script>
-  <script src="assets/community.js?v=20261225-profile" defer></script>
+  <script src="assets/community-showcase.js?v=20261225-actions" defer></script>
+  <script src="assets/community-home.js?v=20261225-actions" defer></script>
+  <script src="assets/community.js?v=20261225-actions" defer></script>
 </head>
 <body id="community-page">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0">
@@ -28,6 +29,8 @@
 <symbol id="dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.3"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
 <symbol id="report" viewBox="0 0 24 24"><path d="M10 21H5.5A1.5 1.5 0 0 1 4 19.5v-15A1.5 1.5 0 0 1 5.5 3H14l5 5v2M13 3v6h6M8 9h1M8 13h2"/><circle cx="16" cy="16" r="4"/><path d="m19 19 3 3"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1.5a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6V21"/></symbol>
+<symbol id="desktop" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></symbol>
 </defs></svg>
 <header class="top"><div class="wrap bar">
 <h1><a class="brand" href="#community-page" aria-label="Halo ESG 社区">Hal<img src="assets/halo-ring.svg" alt="o"><span>ESG</span><b>社区</b></a></h1>
@@ -35,8 +38,8 @@
 <button class="search" aria-label="搜索社区内容" id="find" aria-haspopup="dialog"><svg class="ic"><use href="#search"/></svg><span>搜索社区内容</span><kbd>/</kbd></button>
 <a class="reports" id="co-reports" href="reports.html"><svg class="ic"><use href="#report"/></svg>报告查询</a>
 <button type="button" data-open-account hidden>登录 / 注册</button>
-<a class="author" href="profile.html">关于 Xiao〇</a>
-<a class="work" href="https://707292385-byte.github.io/aiesg-workbench-downloads/" target="_blank" rel="noopener">HaloWork 工作台<svg class="ic"><use href="#up"/></svg></a>
+<a class="author" href="profile.html"><svg class="ic" aria-hidden="true"><use href="#person"/></svg>关于 Xiao〇</a>
+<a class="work" href="https://707292385-byte.github.io/aiesg-workbench-downloads/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#desktop"/></svg>HaloWork 工作台</a>
 <button class="dots" aria-label="更多入口" data-panel="menu"><svg class="ic"><use href="#dots"/></svg></button>
 </nav>
 </div></header>
@@ -79,10 +82,10 @@
   <header class="inner"><h2 id="contact-title">联系 Xiao〇</h2><button aria-label="关闭" data-close-contact><svg class="ic"><use href="#x"/></svg></button></header>
   <div class="menu">
     <a href="profile.html" data-profile>个人主页与联系方式<svg class="ic"><use href="#chev"/></svg></a>
-    <button data-open-community-form="contact">联系与合作</button>
-    <button data-open-community-form="question" data-feedback="true">纠错与反馈</button>
+    <button data-open-wechat>我的微信</button>
+    <button data-form="feedback">纠错与反馈</button>
     <button data-author-like aria-pressed="false">给作者点赞</button>
-    <button data-open-support>支持作者</button>
+    <button data-open-support>打赏作者</button>
     <button data-community-info="about">网站说明</button>
     <button data-community-info="copyright">内容来源与版权</button>
     <small data-count-status role="status"></small>
@@ -91,10 +94,6 @@
 <dialog id="co-info-dialog" aria-labelledby="co-info-title">
   <header class="inner"><h2 id="co-info-title"></h2><button data-close-community-info aria-label="关闭说明"><svg class="ic"><use href="#x"/></svg></button></header>
   <article id="co-info-body"></article>
-</dialog>
-<dialog id="co-support-dialog" aria-labelledby="support-title">
-  <header class="inner"><h2 id="support-title">支持 Xiao〇</h2><button data-close-support aria-label="关闭"><svg class="ic"><use href="#x"/></svg></button></header>
-  <img src="assets/community/qr-support-wechat.jpg" loading="lazy" alt="微信收款码">
 </dialog>
 </body>
 </html>

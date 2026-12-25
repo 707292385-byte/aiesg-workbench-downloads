@@ -17,9 +17,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #009487;outline-offset:4p
 .brand b{margin-left:.22em;font:600 .85em/1.2 "PingFang SC",sans-serif;letter-spacing:0}
 nav{gap:clamp(20px,2.4vw,36px);white-space:nowrap;font-weight:500}
 nav a{height:37px;gap:7px}
-nav [aria-current]{font-weight:600;position:relative}
+nav [aria-current]{position:relative}
 nav [aria-current]:after{content:"";position:absolute;bottom:-8px;left:calc(50% - 10px);width:20px;height:2px;border-radius:4px;background:#14a998}
-.work .ic{width:15px;color:#616773}
+@media(min-width:681px){nav .author{display:flex}}
 .home .ic{width:16px}
 .intro{display:flex;align-items:center;gap:clamp(26px,2.8vw,44px);position:relative;isolation:isolate;padding:clamp(32px,4.2vh,55px) 0 clamp(36px,4.9vh,64px)}
 .avatar{display:block;flex:none;width:clamp(115px,11.7vw,158px);height:auto;aspect-ratio:1;border-radius:50%}
@@ -78,14 +78,6 @@ html:has(dialog[open]){overflow:hidden}
 .sheet li{display:flex;align-items:baseline;line-height:1.7;margin-block:7px;color:#4d535a}
 .sheet li:before{content:"";width:5px;height:5px;display:block;flex:none;border-radius:100%;background:#149e8c;align-self:flex-start;margin:9px 11px 0 0}
 .sheet .actions button{width:100%}
-#form{width:min(682px,calc(100vw - 36px));height:min(780px,calc(100dvh - 58px));overflow:hidden}
-.form-head{padding-inline:23px 64px;height:63px;gap:10px;border-bottom:1px solid var(--hair)}
-.form-head h2{font-size:16px}
-.form-head a{margin-left:auto;gap:3px;color:var(--muted);font-size:12px}
-.form-head a .ic{width:14px;height:14px}
-.frame{height:calc(100% - 63px);position:relative;display:grid;place-items:center;background:white}
-.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.frame p{color:var(--muted)}
 @media(hover:hover){
   nav a:hover,.form-head a:hover,.topics a:hover b{color:var(--accent)}
   .actions button:hover,.dismiss:hover{background:#f1f3f5}
@@ -105,7 +97,7 @@ html:has(dialog[open]){overflow:hidden}
   .topics small,.desc{font-size:13px}.summary{padding:14px 15px 16px}
 }
 @media(max-width:959px){
-  :root{--edge:25px}.intro{gap:22px}.bio br{display:none}.avatar{width:104px}.bio{width:59%}.bio p{line-height:1.8}.halo{width:25%}
+  :root{--edge:25px}.intro .actions{gap:8px}.intro .actions button{padding-inline:9px}.intro{gap:22px}.bio br{display:none}.avatar{width:104px}.bio{width:59%}.bio p{line-height:1.8}.halo{width:25%}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
   .card{display:grid;grid-template-columns:36% 64%;align-items:stretch}.scene{height:auto;min-height:142px}
   .summary{align-self:center}
@@ -124,7 +116,7 @@ html:has(dialog[open]){overflow:hidden}
   .avatar{width:78px}.bio{display:contents}.bio h1{grid-row:1;grid-column:2;align-self:center;font-size:22px}
   .halo{width:24%;top:19px;bottom:auto;height:90px;right:0}
   .bio p,.actions{grid-column:1/-1;margin:0}.bio p{font-size:14px;line-height:1.8}.desc br{display:none}
-  .actions{margin-top:5px;gap:10px}.intro .actions{display:grid;grid-template-columns:1fr 1fr;max-width:370px}.actions button{padding:9px 16px;font-size:13px}
+  .actions{margin-top:5px;gap:10px}.intro .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:390px}.actions button{gap:5px;padding:9px 4px;font-size:13px}
   h2{font-size:17px}.section-head,.section-head span{gap:10px}
   .cards{gap:14px;margin-top:15px}.card{border-radius:12px}.scene{height:clamp(105px,30vw,148px);min-height:0}
   .summary{padding:13px 13px 15px}.name{font-size:15px;gap:4px}.name .ic{width:15px}
@@ -141,7 +133,7 @@ html:has(dialog[open]){overflow:hidden}
   :root{--edge:15px}.halo{width:15%;height:54px;top:33px}.cards{gap:12px}.summary{padding:12px}.name{font-size:14px}.desc{font-size:12px}
 }
 @media(max-width:354px){
-  nav .reports,.name .ic{display:none}.intro{grid-template-columns:62px 1fr;column-gap:9px}.avatar{width:62px}.bio h1{font-size:19px}.actions button{padding:9px 13px}.summary{padding:11px}
+  nav .reports,.name .ic{display:none}.intro{grid-template-columns:62px 1fr;column-gap:9px}.avatar{width:62px}.bio h1{font-size:19px}.intro .actions .ic{display:none}.summary{padding:11px}
   .scene{height:96px}.brand{font-size:19px}.form-head h2{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;transform:none!important}}

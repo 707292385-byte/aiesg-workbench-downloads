@@ -1,6 +1,6 @@
 'use strict';
 
-window.HaloCommunityProfile = function ({ embedded, forms, pageHref, reportPageHref }) {
+window.HaloCommunityProfile = function ({ embedded, pageHref, reportPageHref }) {
   const services = {
     "project": {
       "detail": "从项目启动到报告交付，可以一起完成以下工作。",
@@ -36,9 +36,6 @@ window.HaloCommunityProfile = function ({ embedded, forms, pageHref, reportPageH
     }
   };
   const service = document.querySelector('#service');
-  const form = document.querySelector('#form');
-  const frame = form.querySelector('.frame');
-  const title = form.querySelector('h2');
   document.body.classList.toggle('embed',embedded);
   document.querySelectorAll('[data-page]').forEach(link=>{
     const url = new URL(link.getAttribute('href'), location.href);
@@ -62,28 +59,5 @@ window.HaloCommunityProfile = function ({ embedded, forms, pageHref, reportPageH
       service.scrollTop=0;
     });
   }
-  for(const dialog of [service,form]){
-    dialog.querySelector('.dismiss').addEventListener('click',()=>dialog.close());
-    dialog.addEventListener('click',e=>{
-      if(e.target!==dialog)return;
-      const r=dialog.getBoundingClientRect();
-      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
-    });
-  }
-  function openForm(kind){
-    title.textContent=kind==='contact'?'联系与合作':'向我提问';
-    form.querySelector('a').href=forms[kind];
-    const iframe=document.createElement('iframe');
-    const status=document.createElement('p');
-    status.textContent='正在打开表单…';
-    iframe.title=title.textContent;
-    iframe.referrerPolicy='no-referrer';
-    iframe.src=forms[kind];
-    iframe.addEventListener('load',()=>status.remove(),{once:true});
-    frame.replaceChildren(status,iframe);
-    form.showModal();
-  }
-  form.addEventListener('close',()=>{if(!form.open)frame.replaceChildren()});
-  document.querySelectorAll('[data-form]').forEach(trigger=>trigger.addEventListener('click',()=>openForm(trigger.dataset.form)));
-  if (new URLSearchParams(location.search).get('open-form') === 'question') openForm('question');
+  service.querySelector('.dismiss').addEventListener('click',()=>service.close());
 };

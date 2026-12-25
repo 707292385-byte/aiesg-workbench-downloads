@@ -19,8 +19,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #0088
 nav{gap:clamp(20px,2.4vw,36px);white-space:nowrap}
 nav a{height:37px;gap:7px;font-weight:500}
 nav .ic{width:18px;height:18px}
-nav .work{gap:7px}
-.work .ic{width:15px;color:#616773}
 .search{justify-content:flex-start;gap:9px;background:#f5f6f7;border-radius:9px;color:#686e78;font-size:13px;height:36px;width:clamp(176px,18vw,260px);padding:0 10px 0 13px}
 kbd{margin-left:auto;display:grid;place-items:center;font:13px system-ui;border-radius:4px;border:1px solid #dfe2e5;color:#6c7077;background:white;width:19px;height:20px}
 .dots{display:none}
@@ -122,7 +120,7 @@ article p{font-size:15px;line-height:1.9;color:#414650;white-space:pre-line;over
  :root{--edge:18px;--topbar:54px;--pad:14px;--gap:18px;--coverh:clamp(76px,10svh,94px);--row:clamp(39px,5.2svh,48px)}
  .bar,.section-head{gap:12px}
  .brand{font-size:20px}
- .author,.work,nav .reports svg{display:none}
+ nav .author,nav .work{display:none}
  .search{background:none;color:var(--ink);width:28px}
  nav{gap:14px}
  nav .ic{width:20px;height:20px}
@@ -342,8 +340,8 @@ main h2{font-size:18px;letter-spacing:0;font-weight:600}
 #foot button:hover,.load button:hover,footer button:hover{color:var(--accent);text-decoration:underline}
 #foot a:hover{text-decoration:underline}
 #panel article ul{list-style:disc;padding-left:21px;color:#414650;line-height:1.8}
-#contact,#co-info-dialog,#co-support-dialog,.co-form-dialog{overflow:auto;max-height:88svh;overscroll-behavior:contain}
-#contact,#co-support-dialog{width:min(372px,calc(100% - 32px))}
+#contact,#co-info-dialog{overflow:auto;max-height:88svh;overscroll-behavior:contain}
+#contact{width:min(372px,calc(100% - 32px))}
 #contact .menu,#co-info-body{padding:0 24px 20px}
 #co-info-body h4:first-child{margin-top:0}
 #contact .menu a,.menu button{height:45px}
@@ -351,17 +349,9 @@ main h2{font-size:18px;letter-spacing:0;font-weight:600}
 .menu button:hover,.menu a:hover{color:var(--accent)}
 .menu button:disabled{cursor:default;color:var(--mute)}
 .menu small:empty{display:none}
-#contact .inner button,#co-info-dialog .inner button,#co-support-dialog .inner button{margin-left:auto}
-#co-support-dialog img{display:block;max-width:88%;max-height:56svh;margin:0 auto 24px;object-fit:contain}
-.co-form-dialog{width:min(690px,calc(100% - 32px))}
-.co-form-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px 10px}
-.co-form-head button{font-size:24px;line-height:1;width:32px;height:32px}
-.co-form-intro,.co-form-foot{display:block;padding:0 22px 14px;font-size:12px;color:var(--mute)}
-.co-form-frame{position:relative;height:min(60svh,560px)}
-.co-form-frame iframe{display:block;width:100%;height:100%;border:0}
-.co-form-loading{position:absolute;inset:0;display:grid;place-items:center;background:#f8fbf9;color:var(--mute);pointer-events:none}
-.co-form-loading.loaded{display:none}
-.co-form-foot{padding-top:14px}
+#contact .inner button,#co-info-dialog .inner button{margin-left:auto}
+#panel .menu :is(.author,.work){justify-content:flex-start;gap:8px}
+.additions .load{grid-column:1/-1;justify-content:center;font-size:13px;color:var(--mute);border-top:1px solid var(--hair)}
 @media(max-width:760px){
  #headlines{min-height:calc(3 * var(--row))}
 }

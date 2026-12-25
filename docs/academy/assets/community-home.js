@@ -109,6 +109,9 @@ window.HaloCommunityHome = function({embedded, standards, projectTools, pageHref
     el('events').innerHTML=groups[5].map((x,i)=>({x,i})).sort((a,b)=>Number(!!b.x.featured)-Number(!!a.x.featured))
       .slice(0,2).map(({x,i})=>entry('5-'+i,skyline(x.city==='深圳'),x.short||x.title,
         (x.reviewDate?'发布于 ':'')+x.date.replaceAll('-','.')+' · '+x.city+' · '+x.kind)).join('');
+    for(const index of [4,5]){
+      document.querySelector('.more[data-panel="'+index+'"]').hidden=!groups[index].length;
+    }
     for(const [id,label] of [['lessons','文章'],['examples','案例'],['events','活动']]){
       if(!el(id).childElementCount)el(id).innerHTML='<p class="load">暂无'+label+'</p>';
     }
@@ -171,8 +174,8 @@ window.HaloCommunityHome = function({embedded, standards, projectTools, pageHref
       search();
     }else if(view==='menu'){
       el('title').textContent='更多入口';
-      list.innerHTML='<div class="menu">'+link(pageHref('profile.html'),'关于 Xiao〇')+
-        link(document.querySelector('.work').href,'HaloWork 工作台')+'<button data-contact>联系 Xiao〇'+icon('chev')+'</button></div>';
+      list.innerHTML='<div class="menu">'+document.querySelector('nav .author').outerHTML+
+        document.querySelector('nav .work').outerHTML+'<button data-contact>联系 Xiao〇'+icon('chev')+'</button></div>';
     }else{
       const g=Number(view);
       el('title').textContent=topics[g][1];

@@ -2,8 +2,7 @@
   'use strict';
 
   const communityForms = {
-    question: 'https://my.feishu.cn/share/base/shrcnnchBl28MlLU22mTkhafOQg',
-    contact: 'https://my.feishu.cn/share/base/shrcnUKzCwW2jbt1Vi9asLGutEh'
+    question: 'https://my.feishu.cn/share/base/shrcnnchBl28MlLU22mTkhafOQg'
   };
   const counterApi = 'https://aiesg-community-counters.aiesg-beta-feedback-worker.workers.dev';
   const viewKey = 'aiesg-community-view-v1';
@@ -42,7 +41,7 @@
   );
   function pageHref(page, values = {}) {
     const url = new URL(page, location.href);
-    if (page === 'profile.html') url.searchParams.set('build', '20261225-profile');
+    if (page === 'profile.html') url.searchParams.set('build', '20261225-actions');
     if (page === 'ai.html') url.searchParams.set('build', '20261027-account-risk-v1');
     Object.entries(values).forEach(([key, value]) => url.searchParams.set(key, value));
     if (embedded) url.searchParams.set('embed', '1');
@@ -290,8 +289,90 @@
       + '</div></section>';
   }
 
-  function renderContactDialog() {
-    return '<dialog class="co-form-dialog" id="co-form-dialog" aria-labelledby="co-form-title"><div class="co-form-head"><div><small>飞书表单 · 页面内填写</small><h3 id="co-form-title">联系 Xiao〇</h3></div><button type="button" data-close-community-form aria-label="关闭表单">×</button></div><p class="co-form-intro" data-form-intro></p><div class="co-form-frame"><div class="co-form-loading" data-form-loading>正在打开表单…</div><iframe data-community-form-frame title="飞书表单" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write"></iframe></div><small class="co-form-foot">提交内容保存在飞书，不会自动显示在社区。请勿填写客户资料。</small></dialog>';
+  function mountActions() {
+    document.body.insertAdjacentHTML('beforeend', `<dialog id="form" aria-labelledby="form-title">
+  <div class="action-head">
+    <button type="button" class="dismiss" aria-label="关闭表单"><svg class="ic" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <h2 id="form-title"></h2><a target="_blank" rel="noopener noreferrer">单独打开<svg class="ic" aria-hidden="true"><use href="#up"/></svg></a>
+  </div>
+  <div class="frame"></div>
+</dialog>
+<dialog id="co-support-dialog" aria-labelledby="support-title">
+  <header class="action-head"><h2 id="support-title">打赏作者</h2><button class="dismiss" aria-label="关闭"><svg class="ic"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+  <img src="assets/community/qr-support-wechat.jpg" loading="lazy" alt="微信收款码">
+</dialog>
+<dialog id="co-wechat-dialog" aria-labelledby="wechat-title">
+  <header class="action-head"><h2 id="wechat-title">我的微信</h2><button class="dismiss" aria-label="关闭"><svg class="ic"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+  <img src="assets/community/qr-wechat-source.jpg" loading="lazy" alt="Xiao〇 的个人微信二维码">
+</dialog>`);
+    const form = document.getElementById('form');
+    const frame = form.querySelector('.frame');
+    const support = document.getElementById('co-support-dialog');
+    const wechat = document.getElementById('co-wechat-dialog');
+    const hosted = window.parent !== window && (embedded || self.origin === 'null');
+    let formPort;
+    if (hosted) {
+      // The workbench opens Feishu outside the community's opaque frame.
+      window.addEventListener('message', event => {
+        if (event.source !== window.parent || event.data !== 'halowork:community-forms-v1' || !event.ports[0]) return;
+        formPort?.close();
+        formPort = event.ports[0];
+        if (form.open) {
+          formPort.postMessage(form.dataset.kind);
+          form.close();
+        }
+      });
+    }
+
+    function openForm(kind) {
+      if (kind !== 'question' && kind !== 'feedback') return;
+      if (formPort) {
+        formPort.postMessage(kind);
+        return;
+      }
+      const title = kind === 'question' ? '向我提问' : '纠错与反馈';
+      form.dataset.kind = kind;
+      form.querySelector('h2').textContent = title;
+      form.querySelector('a').href = communityForms.question;
+      if (hosted) {
+        // Older hosts have no form channel. Offer a top-level, user-initiated link.
+        const link = document.createElement('a');
+        link.href = communityForms.question;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = '打开飞书表单';
+        form.classList.add('external');
+        frame.replaceChildren(link);
+      } else {
+        const iframe = document.createElement('iframe');
+        const status = document.createElement('p');
+        status.textContent = '正在打开表单…';
+        iframe.title = title;
+        iframe.referrerPolicy = 'no-referrer';
+        iframe.src = communityForms.question;
+        iframe.addEventListener('load', () => status.remove(), {once: true});
+        frame.replaceChildren(status, iframe);
+      }
+      form.showModal();
+    }
+    form.addEventListener('close', () => { if (!form.open) frame.replaceChildren(); });
+    for (const dialog of [form, support, wechat, document.getElementById('service')]) {
+      if (!dialog) continue;
+      if (dialog.id !== 'service') dialog.querySelector('.dismiss').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const r = dialog.getBoundingClientRect();
+        if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+      });
+    }
+    for (const button of document.querySelectorAll('[data-form]')) {
+      button.addEventListener('click', () => openForm(button.dataset.form));
+    }
+    for (const button of document.querySelectorAll('[data-open-wechat]')) {
+      button.addEventListener('click', () => wechat.showModal());
+    }
+    document.querySelector('[data-open-support]').addEventListener('click', () => support.showModal());
+    if (new URLSearchParams(location.search).get('open-form') === 'question') openForm('question');
   }
 
   function publicQuestions(publicData) {
@@ -593,13 +674,14 @@
 
   async function mount() {
     if (document.getElementById('profile-page')) {
-      window.HaloCommunityProfile({ embedded, forms: communityForms, pageHref, reportPageHref });
+      window.HaloCommunityProfile({ embedded, pageHref, reportPageHref });
+      mountActions();
       notifyHost('profile.html');
       return;
     }
     const home = document.getElementById('community-page');
     if (home) {
-      home.insertAdjacentHTML('beforeend', renderContactDialog());
+      mountActions();
       window.HaloCommunityHome({
         embedded, standards, projectTools, pageHref, reportPageHref, escapeHtml, cardPublisher,
         async readNews() {
@@ -608,13 +690,7 @@
         }
       });
       void window.CommunityAccount?.mount();
-      document.querySelector('[data-community-form-frame]')?.addEventListener('load', () => {
-        document.querySelector('[data-form-loading]')?.classList.add('loaded');
-      });
       void initializeCounters();
-      if (new URLSearchParams(location.search).get('open-form') === 'question') {
-        document.querySelector('[data-open-community-form="question"]')?.click();
-      }
       notifyHost('community.html');
       return;
     }
@@ -715,51 +791,11 @@
       const destination = new URL(internalLink.href, location.href);
       if (destination.origin === location.origin && /\.html$/.test(destination.pathname)) notifyHost(destination.pathname.split('/').pop());
     }
-    const formTrigger = event.target.closest('#community-page [data-open-community-form]');
-    if (formTrigger) {
-      const kind = formTrigger.dataset.openCommunityForm;
-      const dialog = document.getElementById('co-form-dialog');
-      const frame = dialog?.querySelector('[data-community-form-frame]');
-      if (!dialog || !frame || !communityForms[kind]) return;
-      const service = formTrigger.dataset.serviceLabel || '';
-      const isQuestion = kind === 'question';
-      const isFeedback = formTrigger.dataset.feedback === 'true';
-      dialog.querySelector('#co-form-title').textContent = isFeedback ? '纠错与反馈' : isQuestion ? '提出一个问题' : '联系 Xiao〇';
-      dialog.querySelector('[data-form-intro]').textContent = isFeedback
-        ? '请填写相关页面、需要纠正的内容及依据；如需回复，请留下联系方式。'
-        : isQuestion
-        ? '请填写希望讨论的问题。公开展示前会由 Xiao〇 人工筛选、脱敏和整理。'
-        : service
-          ? '请在表单中选择“' + service + '”，再填写想交流的内容和联系方式。'
-          : '请在表单中选择交流方向，填写想交流的问题，并留下微信号、电话或邮箱中的一种。';
-      dialog.querySelector('[data-form-loading]').classList.remove('loaded');
-      dialog.showModal();
-      frame.src = communityForms[kind];
-      return;
-    }
-    const formClose = event.target.closest('#community-page [data-close-community-form]');
-    if (formClose) { document.getElementById('co-form-dialog')?.close(); return; }
-    if (event.target.id === 'co-form-dialog') {
-      const rect = event.target.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.target.close();
-      return;
-    }
     const like = event.target.closest('#community-page [data-author-like]');
     if (like) {
       void recordLike(like);
       return;
     }
-    const support = event.target.closest('#community-page [data-open-support]');
-    if (support) {
-      document.getElementById('co-support-dialog')?.showModal();
-      return;
-    }
-    const close = event.target.closest('#community-page [data-close-support]');
-    if (close) {
-      document.getElementById('co-support-dialog')?.close();
-      return;
-    }
-    if (event.target.id === 'co-support-dialog') { event.target.close(); return; }
   });
 
   document.addEventListener('DOMContentLoaded', mount);
