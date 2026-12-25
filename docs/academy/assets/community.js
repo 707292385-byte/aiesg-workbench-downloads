@@ -233,12 +233,15 @@
     }
   }
 
-  async function loadPublicData() {
+  async function loadPublicData(strict = false) {
     if (location.protocol !== 'file:') {
       try {
-        const response = await fetch('assets/community-public.json', { cache: 'no-store' });
+        const response = await fetch('assets/community-public.json', { cache: 'no-store', signal: strict ? AbortSignal.timeout?.(15000) : undefined });
         if (response.ok) return await response.json();
-      } catch (_) {}
+        if (strict) throw new Error('HTTP ' + response.status);
+      } catch (error) {
+        if (strict) throw error;
+      }
     }
     return { observations: localFallbackData.observations };
   }
@@ -332,99 +335,6 @@
     const publisher = facts.find(fact => /^(发布机构|发布单位|发布方)$/.test(fact.label));
     return publisher ? String(publisher.value).replace(/[，,]\s*20\d{2}年.*$/, '') : '';
   }
-  function libraryCard(item) {
-    const title = escapeHtml(item.title);
-    const meta = [item.source, item.date].filter(Boolean).map(escapeHtml).join(' · ');
-    const content = '<span class="library-card-head"><i data-symbol="' + item.icon + '" aria-hidden="true">' + svgIcon(item.icon) + '</i><span>' + escapeHtml(item.category) + '</span></span>'
-      + '<strong>' + title + '</strong><span class="library-abstract">' + escapeHtml(item.summary) + '</span>'
-      + '<span class="library-meta">' + meta + '<span aria-hidden="true">↗</span></span>';
-    if (item.toolKey) return '<button class="library-card" type="button" data-tool-key="' + escapeHtml(item.toolKey) + '">' + content + '</button>';
-    const external = item.external ? ' target="_blank" rel="noopener noreferrer"' : '';
-    return '<a class="library-card" href="' + escapeHtml(item.url) + '"' + external + '>' + content + '</a>';
-  }
-
-  function librarySection(id, title, description, cards, links = []) {
-    const more = links.map(([label,path])=>'<a href="' + pageHref(path) + '">' + label + ' ↗</a>').join('');
-    return `<section class="library-section" id="${id}" aria-labelledby="${id}-title">
-      <header><div><h2 id="${id}-title">${title}</h2><p>${description}</p></div>
-      <div class="library-controls">${more}<div class="rail-buttons" hidden>
-        <button type="button" data-direction="-1" aria-controls="${id}-cards" aria-label="上一组${title}">‹</button>
-        <button type="button" data-direction="1" aria-controls="${id}-cards" aria-label="下一组${title}">›</button>
-      </div></div></header>
-      <div class="library-rail" id="${id}-cards">${cards.length ? cards.map(libraryCard).join('') : '<p>暂无内容</p>'}</div>
-    </section>`;
-  }
-
-  function bindLibrary(root) {
-    for (const section of root.querySelectorAll('.library-section')) {
-      const rail = section.querySelector('.library-rail');
-      const controls = section.querySelector('.rail-buttons');
-      const [prev,next] = controls.querySelectorAll('button');
-      const sync = () => {
-        const end = rail.scrollWidth - rail.clientWidth;
-        controls.hidden = end <= 2;
-        prev.disabled = rail.scrollLeft <= 2;
-        next.disabled = rail.scrollLeft >= end - 2;
-      };
-      controls.addEventListener('click', event => {
-        const button = event.target.closest('[data-direction]');
-        if (!button) return;
-        const stride = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
-        const steps = Math.max(1,Math.floor((rail.clientWidth + 14) / stride));
-        rail.scrollBy({left:Number(button.dataset.direction)*stride*steps,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
-      });
-      rail.addEventListener('scroll',sync,{passive:true});
-      new ResizeObserver(sync).observe(rail);
-      sync();
-    }
-    const dialog = root.querySelector('#library-tool');
-    root.querySelector('#co-projects').addEventListener('click',event=>{
-      const button = event.target.closest('[data-tool-key]');
-      if (!button) return;
-      const tool = projectTools.find(t=>t.key===button.dataset.toolKey);
-      if (!tool) return;
-      dialog.querySelector('h2').textContent=tool.title;
-      dialog.querySelector('p').textContent=tool.description;
-      dialog.querySelector('ul').innerHTML=tool.features.map(line=>'<li>'+escapeHtml(line)+'</li>').join('');
-      const links = [[tool.help,'查看介绍'],[tool.download,'下载安装'],[tool.tool && pageHref(tool.tool),'打开工具'],[tool.skillDownload,'获取技能'],[tool.repo,'获取源码'],[tool.guide,'部署指南'],[tool.skill,'查看技能']];
-      dialog.querySelector('nav').innerHTML=links.filter(([url])=>url).map(([url,label])=>'<a href="'+escapeHtml(url)+'"'+(/^https:/.test(url)?' target="_blank" rel="noopener noreferrer"':'')+'>'+label+'</a>').join('')
-        + (tool.key==='reports'?'<button type="button" data-open-report-download>下载便携版</button>':'');
-      dialog.showModal();
-    });
-    dialog.querySelector('button[aria-label]').addEventListener('click',()=>dialog.close());
-  }
-
-  function render(publicData) {
-    const root=document.getElementById('community-page');
-    if(!root)return;
-    const methods=standards.map(item=>({title:item.title,category:item.type,source:'知识学堂',summary:item.summary||item.detail,icon:item.type==='披露规则'?'document':item.type==='可持续评估'?'assess':'methods',url:pageHref('standard.html',{id:item.id})}));
-    const updates=publicObservations(publicData).filter(item=>item.id).slice(0,6).map(item=>({title:item.title,summary:item.summary||item.content?.find(b=>b.type==='lead')?.text||'',category:item.category||'资讯',source:cardPublisher(item),date:item.date,icon:'news',url:pageHref('observation.html',{id:item.id})}));
-    const research=publicInsights(publicData).slice(0,3).map(item=>({title:item.title,summary:item.summary||'',category:'研究洞察',source:cardPublisher(item),date:item.date,icon:'methods',url:item.url,external:true}));
-    const news=[...updates,...research].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-    const tools=projectTools.map(t=>({title:t.title,category:t.key==='research'?'专业技能':'项目工具',source:t.status,summary:t.description,icon:({reports:'document',materiality:'assess',todo:'checklist',workbench:'tools',research:'search'})[t.key],toolKey:t.key}));
-    const articles=window.AIPracticeData.articles;
-    const featured=['esg-research','prompt','feishu-setup','codex','ima','context'];
-    const learning=featured.map(id=>articles.find(a=>a.id===id)).filter(Boolean).map(a=>({title:a.title,summary:a.summary,category:a.kind,source:window.AIPracticeData.categories.find(c=>c.id===a.category)?.name,icon:a.category==='basics'?'methods':a.category==='tools'?'tools':'ai',url:pageHref('ai.html',{id:a.id})}));
-    root.innerHTML='<div class="co-home">'
-      + `<header class="halo-bar"><div class="halo-nav">
-        <h1><a class="halo-brand" href="#community-page" aria-label="Halo ESG 社区">Hal<img class="halo-o" src="assets/halo-ring.svg" alt=""> ESG 社区</a></h1>
-        <nav aria-label="社区导航"><a id="co-reports" href="${reportPageHref()}">报告查询</a>
-          <button type="button" data-open-account hidden>登录 / 注册</button>
-          <a href="${pageHref('profile.html')}">关于 Xiao〇</a><a class="halo-to-work" href="https://707292385-byte.github.io/aiesg-workbench-downloads/" target="_blank" rel="noopener">HaloWork 工作台 ↗</a></nav>
-        </div></header>`
-      + librarySection('co-knowledge','方法与知识','查阅评级方法与披露规则，了解指标、评分依据和适用范围。',methods,[['全部知识','index.html']])
-      + librarySection('co-news','资讯与动态','跟进行业政策、标准更新和机构研究，点开摘要查阅详情。',news,[['全部资讯','observations.html'],['研究洞察','insights.html']])
-      + librarySection('co-projects','方法与工具','查找项目管理、议题评估、企业调研和报告下载工具。',tools)
-      + librarySection('co-ai','AI 入门与实践','从提示词和工具使用，到问卷回收、资料整理与 ESG 调研。',learning,[['全部文章','ai.html']])
-      + '<dialog id="library-tool" aria-labelledby="library-tool-name"><button type="button" aria-label="关闭工具详情">×</button><h2 id="library-tool-name"></h2><p></p><ul></ul><nav aria-label="使用工具"></nav></dialog>'
-      + '<dialog class="co-support-dialog" id="co-support-dialog"><h3>打赏支持Xiao〇社区</h3><p>如果这个社区对您有价值，不妨打赏支持一下我吧，<br>我将专注于持续优化产品体验。</p><div class="co-support-qr"><img src="assets/community/qr-support-wechat.jpg" alt="微信收款码"></div><button type="button" data-close-support>关闭</button></dialog>'
-      + renderContactDialog()
-      + '<dialog id="co-info-dialog" class="co-join-dialog co-info-dialog" aria-labelledby="co-info-title"><div class="co-join-head"><h3 id="co-info-title"></h3><button type="button" data-close-community-info aria-label="关闭说明" autofocus>×</button></div><div class="co-info-body" id="co-info-body"></div></dialog>'
-      + '<footer class="co-site-footer co-footer-editorial co-footer-compact" aria-label="社区说明"><div class="co-footer-top"><section class="co-footer-bio" aria-label="关于 Xiao〇"><img src="assets/community/avatar-xiaoyuan.jpg" alt="Xiao〇卡通头像" width="76" height="76"><div><h3>你好，我是 Xiao〇</h3><p>我是一名 ESG 咨询师，也是这个社区的开发者。日常关注 ESG信息披露，评级与咨询，以及 AI 在实际工作中的应用。我希望把复杂的标准与方法梳理清楚，把项目中的经验整理成可复用的知识和工具，让专业判断有据可循，也让日常工作更有条理。在这里，分享知识、记录实践，也期待与你交流新的想法。</p><div class="co-author-actions co-bio-actions"><a class="co-glass-action co-glass-action--equal" href="' + pageHref('profile.html') + '">进入个人主页</a><button type="button" class="co-glass-action co-glass-action--equal" data-author-like aria-pressed="false">♡ 给作者点赞</button><button type="button" class="co-glass-action co-glass-action--equal" data-open-support>支持作者</button><small class="co-count-status" data-count-status role="status" aria-live="polite"></small></div></div></section>' + renderSocial() + '</div><div class="co-footer-copy"><strong>© 2026 Xiao〇 ESG社区</strong><p>分享 ESG 知识与实践，引用资料权利归原权利人。内容仅供学习交流，业务应用请核对官方最新文件。</p><nav class="co-footer-links" aria-label="网站信息"><button type="button" data-community-info="about">网站说明</button><span aria-hidden="true">·</span><button type="button" data-community-info="copyright">内容来源与版权</button><span aria-hidden="true">·</span><button type="button" data-open-community-form="question" data-feedback="true">纠错与反馈</button></nav><span hidden data-community-views></span></div></footer>'
-
-      + '</div>';
-  }
-
   const obsState = { query: '', page: 1, perPage: 8 };
   let cachedPublicData = {};
 
@@ -712,12 +622,16 @@
       if (new URLSearchParams(location.search).get('open-form') === 'question') document.querySelector('[data-open-community-form="question"]')?.click();
       return;
     }
-    const data = await loadPublicData();
-    cachedPublicData = data;
-    const isCommunityHome = Boolean(document.getElementById('community-page'));
-    if (isCommunityHome) {
-      render(data);
-      bindLibrary(document.getElementById('community-page'));
+    const home = document.getElementById('community-page');
+    if (home) {
+      home.insertAdjacentHTML('beforeend', renderContactDialog());
+      window.HaloCommunityHome({
+        embedded, standards, projectTools, pageHref, reportPageHref, escapeHtml, cardPublisher,
+        async readNews() {
+          const data = await loadPublicData(true);
+          return {observations: publicObservations(data), insights: publicInsights(data)};
+        }
+      });
       void window.CommunityAccount?.mount();
       document.querySelector('[data-community-form-frame]')?.addEventListener('load', () => {
         document.querySelector('[data-form-loading]')?.classList.add('loaded');
@@ -726,7 +640,12 @@
       if (new URLSearchParams(location.search).get('open-form') === 'question') {
         document.querySelector('[data-open-community-form="question"]')?.click();
       }
-    } else if (document.getElementById('observation-page')) {
+      notifyHost('community.html');
+      return;
+    }
+    const data = await loadPublicData();
+    cachedPublicData = data;
+    if (document.getElementById('observation-page')) {
       renderObservationDetail(data);
     } else if (document.getElementById('insights-page')) {
       renderInsightsPage(data);

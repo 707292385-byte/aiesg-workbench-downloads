@@ -6,6 +6,14 @@
 
 页面不会发布客户资料、账号信息、工作台运行数据或本地配置。正式工作应回到对应机构或交易所的现行原文核对。
 
+## Halo ESG 社区首页
+
+浏览器和 HaloWork 共用 `community.html`。工作台入口带有 `?embed=1`，站内跳转保留此参数。首页从 `assets/community-public.json` 按日期读取资讯和研究洞察，从 `assets/ai-practice-data.js` 读取 AI 文章。
+
+优秀案例和交流活动维护在 `assets/community-showcase.js`。案例的 `page` 是 PDF 跳转页码，`printed` 是报告印刷页码。活动链接指向主办方原文，`featured` 控制首页推荐，`reviewDate` 表示所列日期是回顾发布日期。可在 `HaloHeadlines` 中按文章 ID 指定桌面和窄屏短标题，详情保留原标题。
+
+## 更新知识学堂数据
+
 重新生成公开数据：
 
 ```bash

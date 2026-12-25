@@ -3,18 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Xiao〇 ESG社区：报告查询、方法与知识、资讯动态与研究洞察，以及正在推进的 ESG 项目与工具">
+  <meta name="description" content="Halo ESG 社区提供报告查询、评级方法、披露规则、资讯动态、实用工具、AI 实践、披露案例和行业交流活动。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://my.feishu.cn https://*.feishu.cn; connect-src 'self' https://aiesg-community-counters.aiesg-beta-feedback-worker.workers.dev; base-uri 'self'; form-action 'none'">
   <title>Halo ESG 社区 · Xiao〇</title>
-  <link rel="stylesheet" href="assets/community.css?v=20261113-support">
-  <link rel="stylesheet" href="assets/community-ocean.css?v=20261026-card-system-v2">
-  <link rel="stylesheet" href="assets/community-ai.css?v=20261026-card-system-v2">
-<link rel="stylesheet" href="assets/report-download.css?v=20261027-tool-depth-v6"><script src="assets/report-download.js?v=20261027-01" defer></script><link rel="stylesheet" href="assets/community-account.css?v=20261027-account-v1"><script src="assets/community-account.js?v=20261027-account-v1" defer></script>
-  <link rel="stylesheet" href="assets/community-home.css?v=20261210-type">
-</head>
-<body class="co-ocean halo-community">
-  <main id="community-page" aria-label="Xiao〇 ESG社区"></main>
+  <link rel="icon" href="assets/halo-ring.svg">
+  <link rel="stylesheet" href="assets/report-download.css?v=20261027-tool-depth-v6">
+  <link rel="stylesheet" href="assets/community-account.css?v=20261027-account-v1">
+  <link rel="stylesheet" href="assets/community-home.css?v=20261225-six">
+  <script src="assets/report-download.js?v=20261027-01" defer></script>
+  <script src="assets/community-account.js?v=20261027-account-v1" defer></script>
   <script src="assets/ai-practice-data.js?v=20261029-prompt-anon" defer></script>
-  <script src="assets/community.js?v=20261210-symbols" defer></script>
+  <script src="assets/community-showcase.js?v=20261225-six" defer></script>
+  <script src="assets/community-home.js?v=20261225-six" defer></script>
+  <script src="assets/community.js?v=20261225-six" defer></script>
+</head>
+<body id="community-page">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0">
+<defs>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="backIcon" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></symbol>
+<symbol id="dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+<symbol id="report" viewBox="0 0 24 24"><path d="M10 21H5.5A1.5 1.5 0 0 1 4 19.5v-15A1.5 1.5 0 0 1 5.5 3H14l5 5v2M13 3v6h6M8 9h1M8 13h2"/><circle cx="16" cy="16" r="4"/><path d="m19 19 3 3"/></symbol>
+</defs></svg>
+<header class="top"><div class="wrap bar">
+<h1><a class="brand" href="#community-page" aria-label="Halo ESG 社区">Hal<img src="assets/halo-ring.svg" alt="o"><span>ESG</span><b>社区</b></a></h1>
+<nav aria-label="社区入口">
+<button class="search" aria-label="搜索社区内容" id="find" aria-haspopup="dialog"><svg class="ic"><use href="#search"/></svg><span>搜索社区内容</span><kbd>/</kbd></button>
+<a class="reports" id="co-reports" href="reports.html"><svg class="ic"><use href="#report"/></svg>报告查询</a>
+<button type="button" data-open-account hidden>登录 / 注册</button>
+<a class="author" href="profile.html">关于 Xiao〇</a>
+<a class="work" href="https://707292385-byte.github.io/aiesg-workbench-downloads/" target="_blank" rel="noopener">HaloWork 工作台<svg class="ic"><use href="#up"/></svg></a>
+<button class="dots" aria-label="更多入口" data-panel="menu"><svg class="ic"><use href="#dots"/></svg></button>
+</nav>
+</div></header>
+<main id="home" class="wrap">
+<section id="co-knowledge" class="library" aria-labelledby="kt">
+<div class="section-head"><h2 id="kt">方法与知识</h2>
+<div class="modes" role="group" aria-label="知识分类"><button aria-pressed="true" data-mode="0">评级方法</button><button aria-pressed="false" data-mode="1">披露规则</button></div>
+<button class="more" data-panel="0">全部知识<svg class="ic"><use href="#chev"/></svg></button></div>
+<div class="covers" id="covers"></div>
+</section>
+<div class="columns">
+<section id="co-news" class="news" aria-labelledby="nt">
+<div class="section-head"><h2 id="nt">资讯与动态</h2>
+<div class="modes" role="group" aria-label="资讯分类"><button aria-pressed="true" data-news="0">最新</button><button aria-pressed="false" data-news="1">研究洞察</button></div>
+<button class="more" data-panel="1">全部资讯<svg class="ic"><use href="#chev"/></svg></button></div>
+<div id="headlines" aria-live="polite"><p class="load">正在读取资讯…</p></div>
+</section>
+<div class="side">
+<section id="co-projects" class="tools" aria-labelledby="tt"><div class="section-head"><h2 id="tt">方法与工具</h2><button class="more" data-panel="2">全部工具<svg class="ic"><use href="#chev"/></svg></button></div>
+<div id="toolset"></div></section>
+<section id="co-ai" class="articles" aria-labelledby="at"><div class="section-head"><h2 id="at">AI 入门与实践</h2><button class="more" data-panel="3">全部文章<svg class="ic"><use href="#chev"/></svg></button></div>
+<div id="lessons"></div>
+</section></div>
+</div>
+<div class="columns additions">
+<section id="co-cases" class="cases" aria-labelledby="ct">
+<div class="section-head"><h2 id="ct">优秀案例</h2><button class="more" data-panel="4">全部案例<svg class="ic"><use href="#chev"/></svg></button></div>
+<div id="examples"></div></section>
+<section id="co-events" class="events" aria-labelledby="et">
+<div class="section-head"><h2 id="et">交流活动</h2><button class="more" data-panel="5">全部活动<svg class="ic"><use href="#chev"/></svg></button></div>
+<div id="events"></div></section>
+</div>
+</main>
+<footer class="wrap"><span>Halo ESG 社区</span><button type="button" data-contact>联系 Xiao〇</button></footer>
+<dialog aria-labelledby="title" id="panel"><div class="window"><header class="inner"><button aria-label="返回" id="back"><svg class="ic"><use href="#backIcon"/></svg></button><h2 id="title"></h2><button aria-label="关闭" id="close"><svg class="ic"><use href="#x"/></svg></button></header>
+<div id="query"><svg class="ic"><use href="#search"/></svg><input id="terms" type="search" autocomplete="off" aria-label="搜索社区内容" placeholder="搜索文章、案例、活动等社区内容"></div>
+<div id="body"></div><div id="foot"></div></div></dialog>
+
+<dialog id="contact" aria-labelledby="contact-title">
+  <header class="inner"><h2 id="contact-title">联系 Xiao〇</h2><button aria-label="关闭" data-close-contact><svg class="ic"><use href="#x"/></svg></button></header>
+  <div class="menu">
+    <a href="profile.html" data-profile>个人主页与联系方式<svg class="ic"><use href="#chev"/></svg></a>
+    <button data-open-community-form="contact">联系与合作</button>
+    <button data-open-community-form="question" data-feedback="true">纠错与反馈</button>
+    <button data-author-like aria-pressed="false">给作者点赞</button>
+    <button data-open-support>支持作者</button>
+    <button data-community-info="about">网站说明</button>
+    <button data-community-info="copyright">内容来源与版权</button>
+    <small data-count-status role="status"></small>
+  </div>
+</dialog>
+<dialog id="co-info-dialog" aria-labelledby="co-info-title">
+  <header class="inner"><h2 id="co-info-title"></h2><button data-close-community-info aria-label="关闭说明"><svg class="ic"><use href="#x"/></svg></button></header>
+  <article id="co-info-body"></article>
+</dialog>
+<dialog id="co-support-dialog" aria-labelledby="support-title">
+  <header class="inner"><h2 id="support-title">支持 Xiao〇</h2><button data-close-support aria-label="关闭"><svg class="ic"><use href="#x"/></svg></button></header>
+  <img src="assets/community/qr-support-wechat.jpg" loading="lazy" alt="微信收款码">
+</dialog>
 </body>
 </html>
