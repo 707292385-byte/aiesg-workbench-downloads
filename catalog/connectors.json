@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "builtins": [
+    {
+      "id": "feishu",
+      "hidden": false
+    },
+    {
+      "id": "meeting",
+      "hidden": false
+    },
+    {
+      "id": "docs",
+      "hidden": false
+    },
+    {
+      "id": "survey",
+      "hidden": false
+    },
+    {
+      "id": "dingtalk",
+      "hidden": false
+    },
+    {
+      "id": "baidu",
+      "hidden": false
+    },
+    {
+      "id": "qq-mail",
+      "hidden": false
+    },
+    {
+      "id": "netease-mail",
+      "hidden": false
+    },
+    {
+      "id": "wecom",
+      "hidden": false
+    }
+  ],
+  "connectors": []
+}
