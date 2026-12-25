@@ -42,7 +42,7 @@
   );
   function pageHref(page, values = {}) {
     const url = new URL(page, location.href);
-    if (page === 'profile.html') url.searchParams.set('build', '20261026-actions-v3');
+    if (page === 'profile.html') url.searchParams.set('build', '20261225-profile');
     if (page === 'ai.html') url.searchParams.set('build', '20261027-account-risk-v1');
     Object.entries(values).forEach(([key, value]) => url.searchParams.set(key, value));
     if (embedded) url.searchParams.set('embed', '1');
@@ -77,12 +77,6 @@
     { name: '微信公众号', image: 'assets/community/qr-wechat-official-tight.jpg', crop: 'official' },
     { name: '抖音', image: 'assets/community/qr-douyin-source.jpg', crop: 'douyin' },
     { name: '微信号', image: 'assets/community/qr-wechat-source.jpg', crop: 'wechat' }
-  ];
-  const contactOffers = [
-    { image: 'assets/community/offer-project.png', title: '项目合作', description: 'ESG报告、评级、披露与项目推进的合作支持。' },
-    { image: 'assets/community/offer-consulting.png', title: '咨询辅导', description: '围绕标准理解、工作方法与实际难题交流。' },
-    { image: 'assets/community/offer-ai-practice.png', title: 'AI实践带练', description: '从真实工作场景练习AI整理、分析与复核。' },
-    { image: 'assets/community/offer-business.png', title: '商务合作', description: '欢迎内容共创、培训合作、产品试用与沟通。' }
   ];
   const projectTools = [
     {key:'reports', title:'ESG 报告批量下载', status:'便携版', description:'按企业、行业和年度筛选上市公司报告，在线查看原文，或将选中的报告批量保存到电脑。', features:['按企业与行业筛选','批量下载与断点继续'], tool:'reports.html'},
@@ -298,11 +292,6 @@
 
   function renderContactDialog() {
     return '<dialog class="co-form-dialog" id="co-form-dialog" aria-labelledby="co-form-title"><div class="co-form-head"><div><small>飞书表单 · 页面内填写</small><h3 id="co-form-title">联系 Xiao〇</h3></div><button type="button" data-close-community-form aria-label="关闭表单">×</button></div><p class="co-form-intro" data-form-intro></p><div class="co-form-frame"><div class="co-form-loading" data-form-loading>正在打开表单…</div><iframe data-community-form-frame title="飞书表单" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write"></iframe></div><small class="co-form-foot">提交内容保存在飞书，不会自动显示在社区。请勿填写客户资料。</small></dialog>';
-  }
-
-  function renderOffers() {
-    return '<div class="co-offers">' + contactOffers.map(item => '<article class="co-offer co-offer--compact"><div class="co-offer-illustration"><img src="' + item.image + '" alt="' + item.title + '服务场景插画"></div><div class="co-offer-copy"><h3>' + item.title + '</h3><p>' + item.description + '</p></div><span class="co-offer-paid">付费</span></article>').join('') + '</div>'
-      + '<div class="co-contact-entry"><div><small>联系 Xiao〇</small><p>可以提出一个问题，也可以选择合作方向并留下回复方式。</p></div><div class="co-contact-actions"><button type="button" class="co-action-btn co-glass-action" data-open-community-form="question">提出一个问题</button><button type="button" class="co-action-btn co-glass-action co-glass-action--strong" data-open-community-form="contact">联系与合作</button></div></div>';
   }
 
   function publicQuestions(publicData) {
@@ -598,28 +587,14 @@
       + '<footer class="co-observation-foot"><a class="co-observation-back" href="' + pageHref('community.html') + '">返回 Xiao〇 ESG社区</a></footer></main>';
   }
 
-  function renderProfile() {
-    const root = document.getElementById('profile-page');
-    if (!root) return;
-    root.innerHTML = '<div class="co-personal-page"><a class="co-personal-back co-glass-action" href="' + pageHref('community.html') + '">返回社区</a><header class="co-personal-hero"><div><span class="co-eyebrow">ABOUT XIAO〇</span><h1>你好，我是 Xiao〇</h1><p>我是一名 ESG 咨询师，也是这个社区的开发者。日常关注 ESG信息披露，评级与咨询，以及 AI 在实际工作中的应用。我希望把复杂的标准与方法梳理清楚，把项目中的经验整理成可复用的知识和工具，让专业判断有据可循，也让日常工作更有条理。在这里，分享知识、记录实践，也期待与你交流新的想法。</p><small>ESG 咨询 × AI 实践</small></div><img src="assets/community/avatar-xiaoyuan.jpg" alt="Xiao〇卡通头像"></header><section class="co-personal-focus" aria-label="关注方向"><article><h2>方法与知识</h2><p>拆解评级、披露和气候相关方法，把定义、计算与适用边界放回原始来源核对。</p></article><article><h2>真实工作</h2><p>从报告编制、项目推进和资料整理中的问题出发，寻找更清楚、可执行的工作方式。</p></article><article><h2>AI 实践</h2><p>用 AI 整理思路与资料，同时保留来源追踪、人工复核和专业判断。</p></article></section><section class="co-personal-services"><header><span class="co-eyebrow">WORK TOGETHER</span><h2>专业交流与合作</h2><p>围绕真实工作，提供四个方向的付费服务。欢迎先沟通需求与合作范围。</p></header>' + renderOffers() + '</section><footer class="co-personal-foot">© 2026 Xiao〇 ESG社区</footer>' + renderContactDialog() + '</div>';
-  }
-
-  function bindContactFrame() {
-    document.querySelector('[data-community-form-frame]')?.addEventListener('load', () => {
-      document.querySelector('[data-form-loading]')?.classList.add('loaded');
-    });
-  }
-
   function notifyHost(page) {
     if (embedded && window.parent !== window) window.parent.postMessage({ type: 'aiesg-community-navigation', page }, '*');
   }
 
   async function mount() {
     if (document.getElementById('profile-page')) {
-      renderProfile();
-      bindContactFrame();
+      window.HaloCommunityProfile({ embedded, forms: communityForms, pageHref, reportPageHref });
       notifyHost('profile.html');
-      if (new URLSearchParams(location.search).get('open-form') === 'question') document.querySelector('[data-open-community-form="question"]')?.click();
       return;
     }
     const home = document.getElementById('community-page');
@@ -740,7 +715,7 @@
       const destination = new URL(internalLink.href, location.href);
       if (destination.origin === location.origin && /\.html$/.test(destination.pathname)) notifyHost(destination.pathname.split('/').pop());
     }
-    const formTrigger = (event.target.closest('#community-page [data-open-community-form]') || event.target.closest('#profile-page [data-open-community-form]'));
+    const formTrigger = event.target.closest('#community-page [data-open-community-form]');
     if (formTrigger) {
       const kind = formTrigger.dataset.openCommunityForm;
       const dialog = document.getElementById('co-form-dialog');
@@ -762,7 +737,7 @@
       frame.src = communityForms[kind];
       return;
     }
-    const formClose = (event.target.closest('#community-page [data-close-community-form]') || event.target.closest('#profile-page [data-close-community-form]'));
+    const formClose = event.target.closest('#community-page [data-close-community-form]');
     if (formClose) { document.getElementById('co-form-dialog')?.close(); return; }
     if (event.target.id === 'co-form-dialog') {
       const rect = event.target.getBoundingClientRect();
