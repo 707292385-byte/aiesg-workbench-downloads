@@ -7,6 +7,13 @@
   const complete = document.querySelector('.trial-done')
   const title = document.querySelector('#trial-title')
   const dialog = document.querySelector('#trial-dialog')
+  function openFromLink() {
+    if (location.hash !== '#trial-invite') return
+    if (!dialog.open) dialog.showModal()
+    history.replaceState(history.state, '', location.pathname + location.search)
+  }
+  window.addEventListener('hashchange', openFromLink)
+  openFromLink()
   const messages = {
     LIMIT:'操作过于频繁，请 10 分钟后再试。',
     INVALID:'请检查填写的信息，确认邮箱格式正确。',
