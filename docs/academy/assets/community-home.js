@@ -37,7 +37,7 @@ window.HaloCommunityHome = function({embedded, standards, projectTools, pageHref
     projectTools.map(x=>({...x,kind:x.status,keywords:tools[x.key]?.[0],text:x.description})),
     articles.filter(x=>x.id).sort((a,b)=>priority(a)-priority(b))
       .map(x=>({title:x.title,id:x.id,kind:x.kind,text:x.summary,keywords:aiTitles[x.id],url:pageHref('ai.html',{id:x.id})})),
-    showcase.cases.map(x=>({...x,keywords:'优秀披露案例库',url:x.url+'#page='+x.page})),
+    showcase.cases.map(x=>({...x,keywords:['优秀披露案例库',x.publisher,orgAliases[x.publisher],x.pillar,x.topic,x.short,x.number&&('案例'+x.number)].join(' '),url:x.url+'#page='+x.page})),
     showcase.events.map(x=>({...x,keywords:'行业交流 '+(orgAliases[x.host]||'')}))
   ];
   const modal=el('panel'), list=el('body'), terms=el('terms'), foot=el('foot');
@@ -105,7 +105,8 @@ window.HaloCommunityHome = function({embedded, standards, projectTools, pageHref
     function entry(id,art,title,meta){
       return button(id,'entry',art+'<span class="summary"><b>'+esc(title)+'</b><small>'+esc(meta)+'</small></span>',title);
     }
-    el('examples').innerHTML=groups[4].slice(0,4).map((x,i)=>entry('4-'+i,booklet(i),x.title,x.company+' · '+x.year)).join('');
+    el('examples').innerHTML=groups[4].map((x,i)=>({x,i})).sort((a,b)=>Number(!!b.x.featured)-Number(!!a.x.featured))
+      .slice(0,4).map(({x,i},position)=>entry('4-'+i,booklet(position),x.short||x.title,x.company+' · '+(x.topic||x.kind))).join('');
     el('events').innerHTML=groups[5].map((x,i)=>({x,i})).sort((a,b)=>Number(!!b.x.featured)-Number(!!a.x.featured))
       .slice(0,2).map(({x,i})=>entry('5-'+i,skyline(x.city==='深圳'),x.short||x.title,
         (x.reviewDate?'发布于 ':'')+x.date.replaceAll('-','.')+' · '+x.city+' · '+x.kind)).join('');
@@ -119,7 +120,7 @@ window.HaloCommunityHome = function({embedded, standards, projectTools, pageHref
   const dateLabel=x=>(x.reviewDate?'回顾发布于 ':'')+x.date;
   function metadata(g,x){
     if(g===1)return [x.kind,x.date].filter(Boolean).join(' · ');
-    if(g===4)return x.company+' · '+x.year+' · '+x.kind;
+    if(g===4)return x.company+' · '+x.kind;
     if(g===5)return x.city+' · '+dateLabel(x);
     return x.kind;
   }
@@ -135,6 +136,10 @@ window.HaloCommunityHome = function({embedded, standards, projectTools, pageHref
         link(x.repo,'查看项目')+link(x.guide,'部署指南')+link(x.skill,'查看调研技能');
     }
     if(g===4){
+      if(x.publisher){
+        const pages='书页 '+x.printed+' · PDF '+x.page+'–'+x.lastPage;
+        return '<div class="source">'+link(x.url,x.report)+'<small>'+esc(orgAliases[x.publisher]||x.publisher)+' · '+esc(x.year)+' · 案例 '+esc(x.number)+' <span class="pages">· '+esc(pages)+'</span></small></div>';
+      }
       const title=x.report.includes(x.company.slice(0,2))?x.report:x.company+' '+x.report;
       return '<div class="source">'+link(x.url,title)+'<small>'+esc(x.section)+' · 报告第 '+esc(x.printed)+' 页 · PDF 第 '+esc(x.page)+' 页</small></div>';
     }
@@ -145,32 +150,47 @@ window.HaloCommunityHome = function({embedded, standards, projectTools, pageHref
     let meta=metadata(g,x),extra='';
     if(g===4){
       meta=x.company+' · '+x.industry+' · '+x.kind;
-      extra='<h4>披露亮点</h4><p>'+esc(x.hint)+'</p>';
+      extra='<h4>'+(x.publisher?'披露参考':'披露亮点')+'</h4><p>'+esc(x.hint)+'</p>';
     }
     if(g===5)meta=x.kind+' · '+dateLabel(x)+' · '+x.city;
     if(x.host||x.source)extra+='<div class="by">'+(x.host?'主办方　':'')+esc(x.host||x.source)+'</div>';
     if(x.features)extra+='<ul>'+x.features.map(line=>'<li>'+esc(line)+'</li>').join('')+'</ul>';
     el('title').textContent=topics[g][0];
-    list.innerHTML='<article><small>'+esc(meta)+'</small><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p>'+extra+'</article>';
+    const body=g===4?x.text.split('\n').map(t=>'<p>'+esc(t)+'</p>').join(''):'<p>'+esc(x.text)+'</p>';
+    list.innerHTML='<article><small>'+esc(meta)+'</small><h3>'+esc(x.title)+'</h3>'+body+extra+'</article>';
     foot.innerHTML=actions(g,x);
+  }
+  const caseTabs=el('case-tabs');
+  const caseGroups=['',...new Set(groups[4].map(x=>x.pillar).filter(Boolean))];
+  let caseGroup=0;
+  const globalPlaceholder=terms.placeholder;
+  function renderCaseTabs(){
+    caseTabs.innerHTML=caseGroups.map((group,i)=>{
+      const count=groups[4].filter(x=>!group||x.pillar===group).length;
+      return '<button data-pillar="'+i+'" aria-pressed="'+(i===caseGroup)+'">'+esc(group||'全部')+' '+count+'</button>';
+    }).join('');
+    caseTabs.hidden=caseGroups.length<2;
   }
   function search(){
     const words=terms.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     let html='';
     groups.forEach((group,g)=>{
+      if(screen==='4'&&g!==4)return;
       const rows=group.map((x,i)=>{
+        if(screen==='4'&&caseGroup&&x.pillar!==caseGroups[caseGroup])return '';
         const match=[topics[g][0],x.kind,x.title,x.headline,x.compact,x.text,x.keywords,x.host,x.company,x.industry,x.report,x.year,x.date,x.city,x.source,x.section,x.hint]
           .join(' ').toLowerCase();
         return words.every(word=>match.includes(word))?result(g,x,i):'';
       }).join('');
-      if(rows)html+='<h3>'+topics[g][0]+'</h3>'+rows;
+      if(rows)html+=(screen==='4'?'':'<h3>'+topics[g][0]+'</h3>')+rows;
     });
     list.innerHTML=html||'<p class="empty">没有匹配的内容，换个关键词试试。</p>';
     list.scrollTop=0;
   }
   function renderList(view){
-    if(view==='find'){
-      el('title').textContent='搜索社区内容';
+    if(view==='find'||view==='4'){
+      el('title').textContent=view==='4'?topics[4][1]:'搜索社区内容';
+      if(view==='4')renderCaseTabs();
       search();
     }else if(view==='menu'){
       el('title').textContent='更多入口';
@@ -191,11 +211,17 @@ window.HaloCommunityHome = function({embedded, standards, projectTools, pageHref
     parent=item&&modal.open?{screen,scroll:list.scrollTop,item:next}:null;
     screen=next;
     el('back').hidden=!parent;
-    el('query').hidden=next!=='find';
+    caseTabs.hidden=true;
+    el('query').hidden=next!=='find'&&next!=='4';
+    terms.placeholder=next==='4'?'搜索企业、行业或议题':globalPlaceholder;
+    terms.setAttribute('aria-label',next==='4'?'搜索优秀案例':'搜索社区内容');
     foot.replaceChildren();
     if(item)details(...next.split('-').map(Number));
     else{
-      if(next==='find'&&!restore)terms.value='';
+      if(!restore&&(next==='find'||next==='4')){
+        terms.value='';
+        caseGroup=0;
+      }
       renderList(next);
     }
     foot.hidden=!foot.childElementCount;
@@ -218,6 +244,7 @@ window.HaloCommunityHome = function({embedded, standards, projectTools, pageHref
     if(!btn)return;
     if(btn.dataset.mode!=null)toggle(btn,'mode',covers);
     if(btn.dataset.news!=null)toggle(btn,'news',v=>{research=Boolean(v);updateNews()});
+    if(btn.dataset.pillar!=null)toggle(btn,'pillar',i=>{caseGroup=i;search()});
     if(btn.dataset.item)show(btn.dataset.item);
     if(btn.dataset.panel)show(btn.dataset.panel);
     if(btn.id==='find')show('find');

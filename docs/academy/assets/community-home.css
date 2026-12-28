@@ -207,6 +207,17 @@ article p{font-size:15px;line-height:1.9;color:#414650;white-space:pre-line;over
 .book,.skyline{display:block;flex:none;overflow:hidden;transition:transform .2s ease}
 .book{height:clamp(39px,5.2svh,48px);width:auto;border-radius:3px 5px 5px 3px}
 .skyline{height:clamp(39px,5.2svh,48px);width:auto;border-radius:6px}
+.window:has(#case-tabs:not([hidden])){height:min(680px,86svh)}
+#case-tabs{margin:0 24px;flex:none;border-bottom:1px solid var(--hair);gap:24px}
+#case-tabs button{height:37px;font-variant-numeric:tabular-nums}
+#examples .summary>*{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+article p+p{margin-top:10px}
+.source .pages{white-space:nowrap}
+@media(max-width:450px){
+ #case-tabs{justify-content:space-between;gap:6px}
+ #case-tabs button{font-size:12px}
+ #foot .source small{font-size:12px}
+}
 article h4{margin:17px 0 5px;font-size:15px;font-weight:600}
 .source{display:grid;gap:5px;min-width:0}
 #foot .source a{display:flex;gap:5px;align-items:baseline;color:var(--accent);line-height:1.55;width:fit-content}
