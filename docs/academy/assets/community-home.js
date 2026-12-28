@@ -4,9 +4,10 @@ window.HaloCommunityHome = function({embedded, standards, projectTools, pageHref
   const el = id => document.getElementById(id);
   const icon = id => '<svg class="ic" aria-hidden="true"><use href="#'+id+'"/></svg>';
   const entryControl = (id, style, html, title) => {
-    if (id.startsWith('4-')) {
-      const index=Number(id.slice(2));
-      const url=pageHref('cases.html',{id:groups[4][index].number || index+1});
+    const index=Number(id.slice(2));
+    const activity=id.startsWith('5-') && groups[5][index];
+    if (id.startsWith('4-') || activity?.page) {
+      const url=activity ? pageHref(activity.page) : pageHref('cases.html',{id:groups[4][index].number || index+1});
       return '<a href="'+esc(url)+'" class="'+style+'" data-item="'+esc(id)+'" title="'+esc(title)+'">'+html+'</a>';
     }
     return '<button class="'+style+'" data-item="'+esc(id)+'" title="'+esc(title)+'">'+html+'</button>';
@@ -113,22 +114,23 @@ window.HaloCommunityHome = function({embedded, standards, projectTools, pageHref
     }).join('');
     el('lessons').innerHTML=groups[3].slice(0,3).map((x,i)=>entryControl('3-'+i,'lesson',
       '<span>'+esc(aiTitles[x.id]||x.title)+'</span>'+icon('chev'),x.title)).join('');
-    function entry(id,art,title,meta){
-      return entryControl(id,'entry',art+'<span class="summary"><b>'+esc(title)+'</b><small>'+esc(meta)+'</small></span>',title);
+    function entry(id,art,title,meta,status){
+      const badge=status?'<span class="registration-status">'+esc(status)+'</span>':'';
+      return entryControl(id,'entry',art+'<span class="summary"><b>'+esc(title)+badge+'</b><small>'+esc(meta)+'</small></span>',title);
     }
     el('examples').innerHTML=groups[4].map((x,i)=>({x,i})).sort((a,b)=>Number(!!b.x.featured)-Number(!!a.x.featured))
       .slice(0,4).map(({x,i},position)=>entry('4-'+i,window.HaloBookArt(position),x.short||x.title,x.company+' · '+(x.topic||x.kind))).join('');
     el('events').innerHTML=groups[5].map((x,i)=>({x,i})).sort((a,b)=>Number(!!b.x.featured)-Number(!!a.x.featured))
       .slice(0,2).map(({x,i})=>entry('5-'+i,skyline(x.city==='深圳'),x.short||x.title,
-        (x.reviewDate?'发布于 ':'')+x.date.replaceAll('-','.')+' · '+x.city+' · '+x.kind)).join('');
+        (x.dateLabel || (x.reviewDate?'发布于 ':'')+x.date.replaceAll('-','.'))+' · '+x.city+' · '+x.kind,x.status)).join('');
     el('all-cases').hidden=!groups[4].length;
     el('all-cases').href=pageHref('cases.html');
-    document.querySelector('.more[data-panel="5"]').hidden=!groups[5].length;
+    document.querySelector('.more[data-panel="5"]').hidden=!groups[5].length || (groups[5].length===1 && !!groups[5][0].page);
     for(const [id,label] of [['lessons','文章'],['examples','案例'],['events','活动']]){
       if(!el(id).childElementCount)el(id).innerHTML='<p class="load">暂无'+label+'</p>';
     }
   }
-  const dateLabel=x=>(x.reviewDate?'回顾发布于 ':'')+x.date;
+  const dateLabel=x=>x.dateLabel || (x.reviewDate?'回顾发布于 ':'')+x.date;
   function metadata(g,x){
     if(g===1)return [x.kind,x.date].filter(Boolean).join(' · ');
     if(g===4)return x.company+' · '+x.kind;
@@ -164,7 +166,7 @@ window.HaloCommunityHome = function({embedded, standards, projectTools, pageHref
     let html='';
     groups.forEach((group,g)=>{
       const rows=group.map((x,i)=>{
-        const match=[topics[g][0],x.kind,x.title,x.headline,x.compact,x.text,x.keywords,x.host,x.company,x.industry,x.report,x.year,x.date,x.city,x.source,x.section,x.hint]
+        const match=[topics[g][0],x.kind,x.title,x.headline,x.compact,x.text,x.keywords,x.host,x.company,x.industry,x.report,x.year,x.date,x.dateLabel,x.status,x.city,x.source,x.section,x.hint]
           .join(' ').toLowerCase();
         return words.every(word=>match.includes(word))?result(g,x,i):'';
       }).join('');

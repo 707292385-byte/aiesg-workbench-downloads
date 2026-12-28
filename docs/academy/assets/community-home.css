@@ -200,6 +200,7 @@ article p{font-size:15px;line-height:1.9;color:#414650;white-space:pre-line;over
 #examples,#events{display:grid;grid-auto-rows:var(--entry-h);margin-top:7px}
 #examples{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(18px,2vw,36px)}
 #events{grid-template-columns:minmax(0,1fr)}
+.registration-status{display:inline-block;vertical-align:2px;color:#006859;background:#e6f7f2;border-radius:5px;font-size:11px;font-weight:500;margin-left:8px;padding:2px 6px}
 .entry{display:flex;min-width:0;align-items:center;gap:13px;text-align:left}
 .summary{display:grid;min-width:0;gap:3px}
 .entry b{font-size:15px;line-height:1.4;font-weight:550}

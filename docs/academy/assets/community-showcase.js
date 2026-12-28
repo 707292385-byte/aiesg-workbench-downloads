@@ -454,7 +454,11 @@ window.HaloShowcase = {
       lastPage: 194
     }
   ],
-  events: []
+  events: [{
+    title: 'ESG × AI 周末小聚', city: '广州天河', kind: '线下交流',
+    dateLabel: '2027 年 1 月周末', status: '报名中', page: 'event.html', featured: true,
+    text: '同行聚一聚，聊聊 ESG 工作的经验和心得，互相分享 AI 的用法和想法，也一起吐吐槽。'
+  }]
 };
 
 // Optional homepage headlines by public item ID. Article and search titles stay complete.

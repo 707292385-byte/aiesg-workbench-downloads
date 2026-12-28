@@ -1,0 +1,59 @@
+:root{--topbar:66px;--edge:clamp(18px,4vw,60px);--ink:#0f1113}
+body{padding-bottom:54px}
+.top .bar,main.wrap{max-width:1110px}
+.bar{gap:12px}.bar .brand{font-size:22px}.bar .back{font-size:12px;color:#696f77}
+.path{display:flex;gap:12px;align-items:center;font-size:13px;color:#656d75;margin:22px 0}
+.path span{color:var(--ink)}.path i{color:#b3b8bc;font-style:normal}
+.hero{position:relative;background:#edf8f5;isolation:isolate;overflow:hidden;padding:34px 40px 36px;border-radius:17px}
+.hero>svg{position:absolute;inset:0 0 0 auto;height:100%;width:41%;z-index:-1;overflow:visible}
+.hero p{font-size:15px;color:#344846;line-height:1.7;text-wrap:balance;max-width:68%}
+.hero .kind{font-size:13px;font-weight:550;display:flex;gap:10px;align-items:center;color:#116759}
+.kind:before{content:"";width:7px;height:7px;border-radius:50%;background:#0a9d86}
+h1{font-size:clamp(30px,3.3vw,42px);letter-spacing:-.035em;line-height:1.35;font-weight:620;margin:11px 0 8px}
+.event-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,36%);gap:clamp(34px,5.5vw,78px);margin-top:36px;align-items:start}
+main h2{white-space:normal;font-size:20px;font-weight:600;line-height:1.5;letter-spacing:-.01em}
+.prose p,.schedule p{font-size:15px;line-height:1.95;color:#3e444b;margin-top:10px}
+.prose strong{font-weight:560;color:#111;white-space:nowrap}
+.schedule{margin-top:29px}
+ol{margin:8px 0 0;padding:0;list-style:none}
+li{display:grid;grid-template-columns:70px 1fr;gap:16px;padding:19px 0;border-bottom:1px solid var(--hair)}
+li:last-child{border:0}
+li time{font-size:14px;color:var(--accent);font-variant-numeric:tabular-nums;line-height:25px}
+h3{font-size:16px;font-weight:560;line-height:25px}
+.schedule li p{font-size:14px;color:#575f66;line-height:1.8;margin:4px 0 0}
+.signup{border:1px solid #e2e6e8;padding:22px 24px;border-radius:15px;min-width:0}
+.signup-header{display:flex;justify-content:space-between;gap:8px;align-items:center}.signup h2{font-size:18px}
+dl{display:grid;grid-template-columns:max-content 1fr;margin:17px 0 22px;gap:12px 20px;font-size:14px}
+dt{color:var(--mute)}dd{margin:0}
+.path a:hover,.back:hover{color:var(--accent)}
+.weekends,.wechat{border-top:1px solid var(--hair);padding-top:18px}
+.weekends h3,.wechat h3{font-size:15px}
+.weekends p,.wechat p{font-size:13px;line-height:1.75;color:#626974}
+.weekends table{border-collapse:collapse;width:100%;margin:8px 0 12px;table-layout:fixed;font-variant-numeric:tabular-nums}
+.weekends th,.weekends td{text-align:center;font-weight:500;line-height:31px}
+.weekends th{font-size:13px;color:#6b7079;text-align:left}
+.weekends tr:first-child{border-bottom:1px solid var(--hair)}
+.primary{display:block;width:100%;text-align:center;padding:12px 15px;background:#151618;color:white;line-height:1.45;font-weight:550;border-radius:9px;font-size:15px}
+.primary:hover{background:#2c3034}
+.weekends .primary{margin-top:16px}
+.wechat{margin-top:22px}
+.wechat img{display:block;width:min(100%,202px);height:auto;margin:0 auto}
+.wechat p{text-align:center}
+@media(max-width:860px){.hero{padding:27px}.hero>svg{width:35%}.event-layout{gap:26px;grid-template-columns:minmax(0,1fr) minmax(313px,39%)}.signup{padding:19px}li{gap:8px;grid-template-columns:58px 1fr}.hero p{font-size:14px}}
+@media(min-width:761px){.mobile{display:none}}
+@media(max-width:760px){
+:root{--topbar:56px}
+body{padding-bottom:90px}
+.bar .brand{font-size:19px}.path{font-size:12px;margin:16px 0}
+.hero{padding:22px 20px;border-radius:14px}
+h1{font-size:clamp(22px,5.9vw,30px);margin:10px 0 6px}
+.hero .kind{font-size:12px}
+.hero p{max-width:82%;font-size:13px}
+.hero>svg{width:54%;right:-19%;opacity:.65;mask-image:linear-gradient(90deg,transparent 4%,black 55%);-webkit-mask-image:linear-gradient(90deg,transparent 4%,black 55%)}
+.event-layout{grid-template-columns:100%;margin-top:23px}
+main h2{font-size:18px}.prose p{font-size:14px}.schedule{margin-top:22px}
+.signup{scroll-margin-top:10px}
+.mobile{position:fixed;z-index:2;bottom:0;right:0;left:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px var(--edge) calc(10px + env(safe-area-inset-bottom));background:white;border-top:1px solid var(--hair);font-size:13px}
+.mobile .primary{width:auto;padding:10px 19px;text-align:center;font-size:14px}
+}
+@media(max-width:354px){.bar .brand{font-size:17px}.bar .back{font-size:11px}.hero{padding:18px 14px}.signup{padding:16px}.mobile .primary{padding:9px 13px}}
