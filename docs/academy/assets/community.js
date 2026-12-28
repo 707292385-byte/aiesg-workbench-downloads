@@ -1,10 +1,11 @@
 (function () {
   'use strict';
+  if (document.querySelector('script[data-halowork-move]')) return;
 
   const communityForms = {
     question: 'https://my.feishu.cn/share/base/shrcnnchBl28MlLU22mTkhafOQg'
   };
-  const counterApi = 'https://aiesg-community-counters.aiesg-beta-feedback-worker.workers.dev';
+  const counterApi = 'https://fresh-cricket-d0gphzhfi8930f124-1508051107.ap-shanghai.app.tcloudbase.com/halowork-community';
   const viewKey = 'aiesg-community-view-v1';
   const likeKey = 'aiesg-community-author-like-v1';
   let viewSubmitted = false;
@@ -144,7 +145,7 @@
     const timer = setTimeout(() => controller.abort(), 8000);
     try {
       const response = await fetch(counterApi + path, {
-        method, cache: 'no-store', credentials: 'omit', signal: controller.signal
+        method, cache: 'no-store', credentials: 'omit', referrerPolicy: 'origin', signal: controller.signal
       });
       if (!response.ok) throw new Error('计数服务返回 ' + response.status);
       const data = await response.json();
