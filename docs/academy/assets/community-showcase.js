@@ -469,3 +469,13 @@ window.HaloHeadlines = {
   "issb-sasb-reliefs-december-2026": ["ISSB 更新 SASB 准则与 IFRS S2 行业指南的适用说明", "ISSB 更新行业指南适用说明"],
   "afrc-hk-sustainability-assurance-conclusions-2026": ["香港会财局公布可持续核证监管框架咨询总结", "香港会财局公布核证咨询总结"]
 };
+
+window.HaloBookArt = function(i){
+   const art=[
+    '<rect width="40" height="50" fill="#ccf3f2"/><circle cx="30" cy="21" r="6" fill="#fffade"/><path d="M0 34 10 22 18 29 29 19 40 30V50H0Z" fill="#5dc5c4"/><path d="M0 27 16 38 40 23V50H0Z" fill="#139795"/><path d="M0 46 20 32 40 40V50H0Z" fill="#00636a"/><path d="M16 34 29 19 21 33 40 30" fill="#9ce0da"/>',
+    '<rect width="40" height="50" fill="#dae7ff"/><path fill="#93baff" d="M0 39 11 22 27 44V50H0Z"/><path fill="#7798e2" d="M16 27 34 14 40 21V50H16Z"/><path fill="#4368c1" d="M16 27 34 14 31 47 16 50Z"/><path fill="#203e9e" d="M0 47 22 28 40 37V50H0Z"/><path d="M22 28 21 50H0V47Z" fill="#4165ce"/><path d="M18 27 17 31M21 25 20 30M24 23 23 28M27 21 26 29M30 19 29 30" stroke="#b9d7ff" stroke-width=".65"/>',
+    '<rect width="40" height="50" fill="#ffebd1"/><path fill="#ffc479" d="M0 45V31L12 24 27 33 40 24V50H0Z"/><path d="M17 24 29 17 40 24 29 31Z" fill="#ffae59"/><path d="m17 24 12 7v15L17 38Z" fill="#f58a37"/><path d="m29 31 11-7v14l-11 8Z" fill="#e86527"/><path d="M0 41 12 33 25 41 12 49Z" fill="#ffab58"/><path fill="#d74d24" d="M0 41 12 49 25 41 40 50H0Z"/><path d="M23 21 34 28V34M5 37 18 45V50" fill="none" stroke="#ffe6b2" stroke-width="2"/>',
+    '<rect width="40" height="50" fill="#deefff"/><circle cx="30" cy="20" r="6" fill="#ffcf67"/><path d="M0 33Q16 17 40 27V50H0Z" fill="#a6d381"/><path d="M0 25Q27 26 40 40V50H0Z" fill="#62b489"/><path d="M0 43Q22 28 40 29V50H0Z" fill="#288269"/><path d="M0 48Q18 36 40 37V50H0Z" fill="#075d54"/><path d="M8 43Q28 32 40 33M16 47Q28 40 40 41M3 31Q15 30 23 34" fill="none" stroke="#c6e999" stroke-width=".9"/>'
+   ][i];
+   return '<svg aria-hidden="true" class="book" viewBox="0 0 40 50">'+art+'<path d="M3 0v50" stroke="#203442" opacity=".13"/><path d="M7 7h18m-18 4h12" stroke="#193654" opacity=".58" stroke-width="1.5"/></svg>'
+  };

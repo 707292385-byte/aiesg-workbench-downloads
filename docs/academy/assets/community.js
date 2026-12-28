@@ -673,6 +673,11 @@
   }
 
   async function mount() {
+    if (document.getElementById('cases-page')) {
+      window.HaloCases({embedded, pageHref, reportPageHref, escapeHtml});
+      notifyHost('cases.html');
+      return;
+    }
     if (document.getElementById('profile-page')) {
       window.HaloCommunityProfile({ embedded, pageHref, reportPageHref });
       mountActions();
